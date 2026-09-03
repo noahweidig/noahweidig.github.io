@@ -1,7 +1,7 @@
 export const site = {
   name: 'Noah Weidig',
   role: 'GIS Analyst & Data Scientist',
-  url: 'https://noahweidig.com',
+  url: 'https://noahweidig.com/new-website',
   email: 'noahweidig.com/contact',
   location: 'Orlando, FL',
   booking: 'https://cal.com/noahweidig/meet',
