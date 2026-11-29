@@ -520,6 +520,22 @@ const isActive = (href: string) => {
       border-color: color-mix(in oklab, var(--c-ink) 28%, var(--c-line-strong));
     }
   }
+  .bar-search > :global(svg) {
+    transform-origin: 50% 50%;
+  }
+  .bar-search:hover > :global(svg) {
+    animation: search-flip 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @keyframes search-flip {
+    to {
+      transform: rotate3d(1, 1, 0, 180deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-search:hover > :global(svg) {
+      animation: none;
+    }
+  }
 </style>
 
 <script>
