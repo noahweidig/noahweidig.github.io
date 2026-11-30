@@ -82,7 +82,7 @@ const byCat = (c: string) => pubs.filter((p) => p.data.categories.includes(c));
           {group.items.map((entry) => (
             <div class="border-l border-line pl-5">
               <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 class="min-w-[min(100%,18rem)] flex-1 text-lead font-semibold [text-wrap:pretty]">
+                <h3 class="basis-72 grow text-lead font-semibold [text-wrap:pretty]">
                   <a
                     href={`/${group.base}/${entry.id}/`}
                     data-tip-title={entry.data.org}
