@@ -1,6 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { socials } from '../lib/site';
+import { contours } from '../lib/contours';
+
+const topo = contours();
 ---
 
 <section
@@ -8,6 +11,16 @@ import { socials } from '../lib/site';
   id="hero"
   data-hero
 >
+  <svg
+    class="hero-topo"
+    viewBox="0 0 1200 520"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    {topo.map((c) => (
+      <path d={c.d} class={c.index ? 'idx' : undefined} />
+    ))}
+  </svg>
   <div class="shell relative pt-16 pb-16 text-center md:pt-18 md:pb-24 lg:pt-20 lg:pb-32">
     <h1 class="hero-title font-display font-semibold">
       <span class="hero-line" data-reveal>
@@ -63,7 +76,7 @@ import { socials } from '../lib/site';
 </section>
 
 <style>
-  /* Static CSS-only backdrop: accent bloom + fading grid. No JS, images or animation. */
+  /* CSS-only backdrop: accent bloom + build-time contour SVG. No JS or images. */
   #hero::before,
   #hero::after {
     content: '';
@@ -80,6 +93,39 @@ import { socials } from '../lib/site';
       linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 64px 64px,
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 64px 64px;
     mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, black 10%, transparent 75%);
+  }
+  /* Contours replace the grid; revealed once from the centre, then static. */
+  #hero::after {
+    display: none;
+  }
+  .hero-topo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, transparent 18%, black 70%);
+    animation: topo-reveal 2.4s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  }
+  .hero-topo path {
+    fill: none;
+    stroke: var(--c-accent-ink);
+    stroke-width: 1;
+    opacity: 0.38;
+    vector-effect: non-scaling-stroke;
+  }
+  .hero-topo path.idx {
+    stroke-width: 1.6;
+    opacity: 0.65;
+  }
+  @keyframes topo-reveal {
+    from {
+      clip-path: circle(0% at 50% 45%);
+    }
+    to {
+      clip-path: circle(80% at 50% 45%);
+    }
   }
   /* Sized from the viewport so the longest line never wraps. */
   .hero-title {
@@ -113,6 +159,9 @@ import { socials } from '../lib/site';
   @media (prefers-reduced-motion: reduce) {
     .social {
       transition: none;
+    }
+    .hero-topo {
+      animation: none;
     }
   }
 </style>
