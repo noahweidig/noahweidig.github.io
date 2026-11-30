@@ -10,6 +10,7 @@ pub-doi: "10.1016/j.foreco.2025.123446"
 pub-url: "https://www.sciencedirect.com/science/article/pii/S0378112725009545"
 pub-pdf: "/publications/ivey-regional-differences-26/ivey-regional-differences-26.pdf"
 pub-listed: "yes"
+pub-citations: 1
 citation: "Ivey, M. A., **Weidig, N. C.**, Ivory II, A. A. & Donovan, V. M. (2026). *Forest Ecology and Management*, vol. 603, pp. 123446."
 links:
   - label: "DOI"
