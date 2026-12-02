@@ -30,8 +30,8 @@ const {
   title,
   description = site.description,
   image = site.ogImage,
-  imageWidth = 2400,
-  imageHeight = 1350,
+  imageWidth = 1200,
+  imageHeight = 630,
   imageAlt = `${site.name} — ${site.role}`,
   type = 'website',
   noindex = false,
@@ -94,6 +94,8 @@ const jsonLd = {
     },
   ],
 };
+const ogExt = ogUrl.split('?')[0].split('.').pop()?.toLowerCase();
+const ogType = ogExt === 'jpg' || ogExt === 'jpeg' ? 'image/jpeg' : `image/${ogExt}`;
 ---
 
 <!doctype html>
@@ -125,7 +127,7 @@ const jsonLd = {
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content={String(imageWidth)} />
     <meta property="og:image:height" content={String(imageHeight)} />
-    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:type" content={ogType} />
     <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:logo" content={new URL('/web-app-manifest-512x512.png', Astro.site).href} />
     {publishedTime && (

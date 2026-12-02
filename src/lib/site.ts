@@ -13,7 +13,7 @@ export const site = {
   description:
     'Noah is an ecologist and GIS analyst specializing in geospatial data science, environmental modeling, and large-scale spatial analysis.',
   // One social card for the whole site; pages with their own art override it.
-  ogImage: '/media/authors/site-og.webp',
+  ogImage: '/media/authors/site-og.jpg',
 } as const;
 
 export const nav = [
