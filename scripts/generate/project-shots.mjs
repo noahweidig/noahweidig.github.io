@@ -36,6 +36,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const projectsDir = path.join(root, 'src/content/projects');
 const assetsDir = path.join(root, 'src/assets/albums/projects');
 const readmeShotPath = path.join(root, 'public/media/noahweidigcom.webp');
+const rawDir = path.join(root, 'scripts/generate/raw-shots');
 const README_URL = 'https://noahweidig.com';
 
 // 16:10 at the width the largest `widths` step asks for (1200) plus headroom,
@@ -45,7 +46,7 @@ const HEIGHT = 1000;
 const QUALITY = 88;
 
 // Projects whose linked page can't be screenshotted unattended. Their
-// committed image stays as it is.
+// hand-made unframed image lives in raw-shots/<slug>.webp and is framed each run.
 const SKIP = {
   roads: 'links to a third-party catalog page, not a site of mine',
   wuirisk: 'Earth Engine app: the viewer signs in and renders far past load',
@@ -75,7 +76,7 @@ const GRAIN =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E";
 
 /** Composites a raw screenshot into the framed card art. */
-async function frame(browser, slug, shot) {
+async function frame(browser, slug, shot, mime = 'image/png') {
   const [light, deep] = paletteFor(slug);
   const page = await browser.newPage();
   try {
@@ -91,7 +92,7 @@ async function frame(browser, slug, shot) {
           box-shadow:0 -20px 90px -10px rgba(0,0,0,.4)}
         img{display:block;width:100%}
       </style><div class="win">
-      <img src="data:image/png;base64,${shot.toString('base64')}"></div>`,
+      <img src="data:${mime};base64,${shot.toString('base64')}"></div>`,
       { waitUntil: 'load' },
     );
     return await page.screenshot({ type: 'webp', quality: QUALITY, captureBeyondViewport: false });
@@ -184,7 +185,14 @@ async function main() {
   try {
     for (const slug of slugs) {
       if (SKIP[slug] && !only.includes(slug)) {
-        console.log(`· ${slug} skipped — ${SKIP[slug]}`);
+        const raw = path.join(rawDir, `${slug}.webp`);
+        if (fs.existsSync(raw)) {
+          const buf = await frame(browser, slug, fs.readFileSync(raw), 'image/webp');
+          fs.writeFileSync(path.join(assetsDir, `${slug}.webp`), buf);
+          console.log(`✓ ${slug} framed from raw-shots — ${SKIP[slug]}`);
+        } else {
+          console.log(`· ${slug} skipped — ${SKIP[slug]}`);
+        }
         continue;
       }
       const url = shotUrl(fs.readFileSync(path.join(projectsDir, slug, 'index.md'), 'utf8'));
