@@ -18,7 +18,7 @@
  *
  * Each raw shot is then framed (frame()): the screenshot rising from the
  * bottom edge of a two-stop gradient with film grain. The gradient comes from
- * PALETTE, picked by slug so a project keeps its colour run to run.
+ * PALETTE in lib/frame.mjs, picked by slug so a project keeps its colour run to run.
  *
  * Written to src/assets/albums/projects/<slug>.webp for Astro <Image>.
  *
@@ -31,6 +31,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
 import { readFrontmatter } from '../lib/frontmatter.mjs';
+import { paletteFor } from '../lib/frame.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const projectsDir = path.join(root, 'src/content/projects');
@@ -55,22 +56,6 @@ const SKIP = {
 // Seconds to let a page settle after load, per slug. Anything map- or
 // chart-heavy paints well after the network goes quiet.
 const SETTLE = { default: 3000, maplab: 6000, maps: 6000, wildfire: 6000, quickplot: 5000 };
-
-// [light, deep] gradient stops. Accent first so it lands on the most slugs.
-const PALETTE = [
-  ['#8f9be0', '#4151b5'],
-  ['#9fe3b0', '#2f8f5b'],
-  ['#f2a65a', '#c2492f'],
-  ['#c7b3f0', '#6a4bc4'],
-  ['#8fd6dc', '#1f7a86'],
-  ['#f4c76b', '#b5701f'],
-];
-
-function paletteFor(slug) {
-  let h = 0;
-  for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return PALETTE[h % PALETTE.length];
-}
 
 const GRAIN =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E";
