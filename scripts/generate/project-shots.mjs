@@ -16,7 +16,7 @@
  * the whole set of sizes the site needs — the og:image cards are drawn by
  * the sitewide card and never use a screenshot.
  *
- * Each raw shot is then framed (frame()): a browser window rising from the
+ * Each raw shot is then framed (frame()): the screenshot rising from the
  * bottom edge of a two-stop gradient with film grain. The gradient comes from
  * PALETTE, picked by slug so a project keeps its colour run to run.
  *
@@ -89,10 +89,8 @@ async function frame(browser, slug, shot) {
           mix-blend-mode:overlay;pointer-events:none}
         .win{width:84%;max-height:80%;border-radius:20px 20px 0 0;overflow:hidden;
           box-shadow:0 -20px 90px -10px rgba(0,0,0,.4)}
-        .bar{height:36px;background:#f1f1f1;display:flex;gap:10px;align-items:center;padding-left:18px}
-        .bar i{width:13px;height:13px;border-radius:50%;background:#d0d0d0}
         img{display:block;width:100%}
-      </style><div class="win"><div class="bar"><i></i><i></i><i></i></div>
+      </style><div class="win">
       <img src="data:image/png;base64,${shot.toString('base64')}"></div>`,
       { waitUntil: 'load' },
     );
