@@ -218,7 +218,11 @@ async function main() {
           if (fs.existsSync(rawFile)) {
             fs.writeFileSync(
               file,
-              await frameWithSharp(slug, fs.readFileSync(rawFile), { width: WIDTH, height: HEIGHT, quality: QUALITY }),
+              await frameWithSharp(slug, fs.readFileSync(rawFile), {
+                width: WIDTH,
+                height: HEIGHT,
+                quality: QUALITY,
+              }),
             );
             console.log(`✓ ${slug} reframed from raw-shots`);
           } else {
@@ -236,7 +240,11 @@ async function main() {
           .toFile(rawFile);
         fs.writeFileSync(
           file,
-          await frameWithSharp(slug, fs.readFileSync(rawFile), { width: WIDTH, height: HEIGHT, quality: QUALITY }),
+          await frameWithSharp(slug, fs.readFileSync(rawFile), {
+            width: WIDTH,
+            height: HEIGHT,
+            quality: QUALITY,
+          }),
         );
         manifest[slug] = kind === 'pdf' ? { kind } : { kind, source: url };
         done += 1;

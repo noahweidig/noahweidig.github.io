@@ -68,16 +68,14 @@ export async function frameWithSharp(slug, input, { width: W, height: H, quality
   const bg = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${deep}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
   );
-  const noise = await sharp(grain(W, H, slug.length * 7919), { raw: { width: W, height: H, channels: 4 } })
+  const noise = await sharp(grain(W, H, slug.length * 7919), {
+    raw: { width: W, height: H, channels: 4 },
+  })
     .png()
     .toBuffer();
 
   return sharp(bg)
-    .composite([
-      { input: noise, blend: 'overlay' },
-      { input: shadow },
-      { input: win, left, top },
-    ])
+    .composite([{ input: noise, blend: 'overlay' }, { input: shadow }, { input: win, left, top }])
     .webp({ quality })
     .toBuffer();
 }
