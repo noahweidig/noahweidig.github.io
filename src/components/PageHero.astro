@@ -1,5 +1,6 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
+import Topo from './Topo.astro';
 import { tintFor } from '../lib/tint';
 import { vtName } from '../lib/format';
 
@@ -38,10 +39,11 @@ const vt = /^\/projects\/[^/]+\/?$/.test(Astro.url.pathname)
 
 <section
   class:list={[
-    'page-hero under-nav relative overflow-x-clip border-b border-line',
+    'page-hero under-nav relative isolate overflow-x-clip border-b border-line',
     compact && 'page-hero-compact',
   ]}
 >
+  <Topo />
   <div class:list={['shell page-hero-inner', hasAside && 'has-aside']}>
     <div class="page-hero-copy">
       <Breadcrumbs trail={trail} current={title} />
