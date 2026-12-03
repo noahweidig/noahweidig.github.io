@@ -16,6 +16,10 @@
  * the whole set of sizes the site needs — the og:image cards are drawn by
  * the sitewide card and never use a screenshot.
  *
+ * Each raw shot is then framed (frame()): a browser window rising from the
+ * bottom edge of a two-stop gradient with film grain. The gradient comes from
+ * PALETTE, picked by slug so a project keeps its colour run to run.
+ *
  * Written to src/assets/albums/projects/<slug>.webp for Astro <Image>.
  *
  * The same run also refreshes public/media/noahweidigcom.webp, the README's
@@ -51,6 +55,53 @@ const SKIP = {
 // chart-heavy paints well after the network goes quiet.
 const SETTLE = { default: 3000, maplab: 6000, maps: 6000, wildfire: 6000, quickplot: 5000 };
 
+// [light, deep] gradient stops. Accent first so it lands on the most slugs.
+const PALETTE = [
+  ['#8f9be0', '#4151b5'],
+  ['#9fe3b0', '#2f8f5b'],
+  ['#f2a65a', '#c2492f'],
+  ['#c7b3f0', '#6a4bc4'],
+  ['#8fd6dc', '#1f7a86'],
+  ['#f4c76b', '#b5701f'],
+];
+
+function paletteFor(slug) {
+  let h = 0;
+  for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return PALETTE[h % PALETTE.length];
+}
+
+const GRAIN =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E";
+
+/** Composites a raw screenshot into the framed card art. */
+async function frame(browser, slug, shot) {
+  const [light, deep] = paletteFor(slug);
+  const page = await browser.newPage();
+  try {
+    await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 1 });
+    await page.setContent(
+      `<!doctype html><style>
+        html,body{margin:0;width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden}
+        body{position:relative;display:flex;align-items:flex-end;justify-content:center;
+          background:linear-gradient(180deg,${light},${deep})}
+        body::after{content:"";position:absolute;inset:0;background:url("${GRAIN}");
+          mix-blend-mode:overlay;pointer-events:none}
+        .win{width:84%;max-height:80%;border-radius:20px 20px 0 0;overflow:hidden;
+          box-shadow:0 -20px 90px -10px rgba(0,0,0,.4)}
+        .bar{height:36px;background:#f1f1f1;display:flex;gap:10px;align-items:center;padding-left:18px}
+        .bar i{width:13px;height:13px;border-radius:50%;background:#d0d0d0}
+        img{display:block;width:100%}
+      </style><div class="win"><div class="bar"><i></i><i></i><i></i></div>
+      <img src="data:image/png;base64,${shot.toString('base64')}"></div>`,
+      { waitUntil: 'load' },
+    );
+    return await page.screenshot({ type: 'webp', quality: QUALITY, captureBeyondViewport: false });
+  } finally {
+    await page.close();
+  }
+}
+
 /** First http(s) `href` in the entry's `links` list. */
 function shotUrl(raw) {
   const links = readFrontmatter(raw).links ?? [];
@@ -77,12 +128,8 @@ async function shoot(browser, slug, url) {
     });
     await new Promise((r) => setTimeout(r, SETTLE[slug] ?? SETTLE.default));
 
-    const buf = await page.screenshot({
-      type: 'webp',
-      quality: QUALITY,
-      captureBeyondViewport: false,
-    });
-    fs.writeFileSync(path.join(assetsDir, `${slug}.webp`), buf);
+    const raw = await page.screenshot({ type: 'png', captureBeyondViewport: false });
+    fs.writeFileSync(path.join(assetsDir, `${slug}.webp`), await frame(browser, slug, raw));
   } finally {
     await page.close();
   }
