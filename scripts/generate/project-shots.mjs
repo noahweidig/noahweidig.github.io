@@ -16,6 +16,10 @@
  * the whole set of sizes the site needs — the og:image cards are drawn by
  * the sitewide card and never use a screenshot.
  *
+ * Each raw shot is then framed (frame()): the screenshot rising from the
+ * bottom edge of a two-stop gradient with film grain. The gradient comes from
+ * PALETTE in lib/frame.mjs, picked by slug so a project keeps its colour run to run.
+ *
  * Written to src/assets/albums/projects/<slug>.webp for Astro <Image>.
  *
  * The same run also refreshes public/media/noahweidigcom.webp, the README's
@@ -27,11 +31,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
 import { readFrontmatter } from '../lib/frontmatter.mjs';
+import { paletteFor } from '../lib/frame.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const projectsDir = path.join(root, 'src/content/projects');
 const assetsDir = path.join(root, 'src/assets/albums/projects');
 const readmeShotPath = path.join(root, 'public/media/noahweidigcom.webp');
+const rawDir = path.join(root, 'scripts/generate/raw-shots');
 const README_URL = 'https://noahweidig.com';
 
 // 16:10 at the width the largest `widths` step asks for (1200) plus headroom,
@@ -41,7 +47,7 @@ const HEIGHT = 1000;
 const QUALITY = 88;
 
 // Projects whose linked page can't be screenshotted unattended. Their
-// committed image stays as it is.
+// hand-made unframed image lives in raw-shots/<slug>.webp and is framed each run.
 const SKIP = {
   roads: 'links to a third-party catalog page, not a site of mine',
   wuirisk: 'Earth Engine app: the viewer signs in and renders far past load',
@@ -50,6 +56,35 @@ const SKIP = {
 // Seconds to let a page settle after load, per slug. Anything map- or
 // chart-heavy paints well after the network goes quiet.
 const SETTLE = { default: 3000, maplab: 6000, maps: 6000, wildfire: 6000, quickplot: 5000 };
+
+const GRAIN =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E";
+
+/** Composites a raw screenshot into the framed card art. */
+async function frame(browser, slug, shot, mime = 'image/png') {
+  const [light, deep] = paletteFor(slug);
+  const page = await browser.newPage();
+  try {
+    await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 1 });
+    await page.setContent(
+      `<!doctype html><style>
+        html,body{margin:0;width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden}
+        body{position:relative;display:flex;align-items:flex-end;justify-content:center;
+          background:linear-gradient(180deg,${light},${deep})}
+        body::after{content:"";position:absolute;inset:0;background:url("${GRAIN}");
+          mix-blend-mode:overlay;pointer-events:none}
+        .win{width:84%;max-height:80%;border-radius:20px 20px 0 0;overflow:hidden;
+          box-shadow:0 -20px 90px -10px rgba(0,0,0,.4)}
+        img{display:block;width:100%}
+      </style><div class="win">
+      <img src="data:${mime};base64,${shot.toString('base64')}"></div>`,
+      { waitUntil: 'load' },
+    );
+    return await page.screenshot({ type: 'webp', quality: QUALITY, captureBeyondViewport: false });
+  } finally {
+    await page.close();
+  }
+}
 
 /** First http(s) `href` in the entry's `links` list. */
 function shotUrl(raw) {
@@ -77,12 +112,8 @@ async function shoot(browser, slug, url) {
     });
     await new Promise((r) => setTimeout(r, SETTLE[slug] ?? SETTLE.default));
 
-    const buf = await page.screenshot({
-      type: 'webp',
-      quality: QUALITY,
-      captureBeyondViewport: false,
-    });
-    fs.writeFileSync(path.join(assetsDir, `${slug}.webp`), buf);
+    const raw = await page.screenshot({ type: 'png', captureBeyondViewport: false });
+    fs.writeFileSync(path.join(assetsDir, `${slug}.webp`), await frame(browser, slug, raw));
   } finally {
     await page.close();
   }
@@ -139,7 +170,14 @@ async function main() {
   try {
     for (const slug of slugs) {
       if (SKIP[slug] && !only.includes(slug)) {
-        console.log(`· ${slug} skipped — ${SKIP[slug]}`);
+        const raw = path.join(rawDir, `${slug}.webp`);
+        if (fs.existsSync(raw)) {
+          const buf = await frame(browser, slug, fs.readFileSync(raw), 'image/webp');
+          fs.writeFileSync(path.join(assetsDir, `${slug}.webp`), buf);
+          console.log(`✓ ${slug} framed from raw-shots — ${SKIP[slug]}`);
+        } else {
+          console.log(`· ${slug} skipped — ${SKIP[slug]}`);
+        }
         continue;
       }
       const url = shotUrl(fs.readFileSync(path.join(projectsDir, slug, 'index.md'), 'utf8'));
