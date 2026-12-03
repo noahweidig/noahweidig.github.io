@@ -87,7 +87,7 @@ jobs:
             src/content/publications public/publications \
             src/data/citation-stats.json \
             src/assets/albums/projects public/media/noahweidigcom.webp \
-            src/assets/albums/publications src/data/publication-images.json \
+            src/assets/albums/publications scripts/generate/raw-shots/publications src/data/publication-images.json \
             public/cv.pdf public/resume.pdf
           if git diff --cached --quiet; then
             echo "Nothing to commit."
