@@ -12,6 +12,10 @@
  *
  *   node scripts/generate/publication-shots.mjs [slug ...]
  *
+ * The unframed image is kept in scripts/generate/raw-shots/publications/ and
+ * framed (lib/frame.mjs) into the output on every run, so a kept image is
+ * framed exactly once.
+ *
  * Output: src/assets/albums/publications/<slug>.webp (read through
  * pubShotFor in src/lib/images.ts).
  */
@@ -20,10 +24,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { frameWithSharp } from '../lib/frame.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const pubsDir = path.join(root, 'src/content/publications');
 const outDir = path.join(root, 'src/assets/albums/publications');
+const rawDir = path.join(root, 'scripts/generate/raw-shots/publications');
 const manifestPath = path.join(root, 'src/data/publication-images.json');
 const WIDTH = 1600;
 const HEIGHT = 1000;
@@ -156,6 +162,7 @@ async function main() {
     fs.existsSync(path.join(pubsDir, s, 'index.md')),
   );
   fs.mkdirSync(outDir, { recursive: true });
+  fs.mkdirSync(rawDir, { recursive: true });
   const manifest = fs.existsSync(manifestPath)
     ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
     : {};
@@ -186,6 +193,7 @@ async function main() {
       let url = sourceUrl(raw);
       if (url && /\.pdf($|\?)/i.test(url)) url = null;
       const file = path.join(outDir, `${slug}.webp`);
+      const rawFile = path.join(rawDir, `${slug}.webp`);
       try {
         let buf = null;
         let kind = 'page';
@@ -207,7 +215,19 @@ async function main() {
           if (buf) kind = 'pdf';
         }
         if (!buf) {
-          console.log(`· ${slug} no usable image${url ? ` at ${url}` : ''}`);
+          if (fs.existsSync(rawFile)) {
+            fs.writeFileSync(
+              file,
+              await frameWithSharp(slug, fs.readFileSync(rawFile), {
+                width: WIDTH,
+                height: HEIGHT,
+                quality: QUALITY,
+              }),
+            );
+            console.log(`✓ ${slug} reframed from raw-shots`);
+          } else {
+            console.log(`· ${slug} no usable image${url ? ` at ${url}` : ''}`);
+          }
           continue;
         }
         await sharp(buf)
@@ -217,7 +237,15 @@ async function main() {
             withoutEnlargement: true,
           })
           .webp({ quality: QUALITY })
-          .toFile(file);
+          .toFile(rawFile);
+        fs.writeFileSync(
+          file,
+          await frameWithSharp(slug, fs.readFileSync(rawFile), {
+            width: WIDTH,
+            height: HEIGHT,
+            quality: QUALITY,
+          }),
+        );
         manifest[slug] = kind === 'pdf' ? { kind } : { kind, source: url };
         done += 1;
         console.log(`✓ ${slug} ← ${kind === 'pdf' ? 'PDF page 1' : url}`);
