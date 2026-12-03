@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "js-yaml": "^5.5.0",
     "pagefind": "^1.6.0",
     "prettier": "^3.10.1",
