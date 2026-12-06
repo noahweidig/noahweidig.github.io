@@ -1,6 +1,6 @@
 /**
  * Shared card-art framing: a screenshot rising from the bottom edge of a
- * two-stop gradient with film grain. Used by generate/project-shots (through
+ * two-stop gradient. Used by generate/project-shots (through
  * the browser) and generate/publication-shots (through sharp).
  */
 import sharp from 'sharp';
@@ -20,19 +20,6 @@ export function paletteFor(slug) {
   let h = 0;
   for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return PALETTE[h % PALETTE.length];
-}
-
-/** Deterministic grain tile so reruns don't churn the file. */
-function grain(w, h, seed) {
-  const buf = Buffer.alloc(w * h * 4);
-  let s = seed || 1;
-  for (let i = 0; i < buf.length; i += 4) {
-    s = (s * 1103515245 + 12345) >>> 0;
-    const v = 128 + (((s >>> 16) & 0xff) - 128) * 0.35;
-    buf[i] = buf[i + 1] = buf[i + 2] = v;
-    buf[i + 3] = 255;
-  }
-  return buf;
 }
 
 /** Frames any image buffer into a W×H webp with sharp. */
@@ -68,14 +55,8 @@ export async function frameWithSharp(slug, input, { width: W, height: H, quality
   const bg = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${deep}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
   );
-  const noise = await sharp(grain(W, H, slug.length * 7919), {
-    raw: { width: W, height: H, channels: 4 },
-  })
-    .png()
-    .toBuffer();
-
   return sharp(bg)
-    .composite([{ input: noise, blend: 'overlay' }, { input: shadow }, { input: win, left, top }])
+    .composite([{ input: shadow }, { input: win, left, top }])
     .webp({ quality })
     .toBuffer();
 }
