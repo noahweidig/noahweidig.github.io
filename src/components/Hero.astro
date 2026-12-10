@@ -100,12 +100,10 @@ import Topo from './Topo.astro';
   .hero-line + .hero-line {
     margin-top: 0.1em;
   }
-  /* Same glass as the carousel buttons and popups; fills blue on hover. */
+  /* Same outline as the secondary button, page-background fill; fills blue on hover. */
   .social {
-    border: 1px solid color-mix(in oklab, var(--c-ink) 14%, transparent);
-    background: color-mix(in oklab, var(--c-bg) 55%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6);
-    backdrop-filter: blur(14px) saturate(1.6);
+    border: 1px solid var(--c-line-strong);
+    background: var(--c-bg);
     color: var(--c-ink);
     transition:
       background-color var(--dur-fast),
