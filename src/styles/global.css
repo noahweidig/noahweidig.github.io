@@ -729,12 +729,14 @@
     background: color-mix(in oklab, var(--c-ink) 86%, var(--c-bg));
     border-color: color-mix(in oklab, var(--c-ink) 86%, var(--c-bg));
   }
-  /* Hero only: frosted glass at rest, matching the hero social icons. */
-  .hero-btn.btn-ghost:not(:hover, :active) {
+  /* Hero secondary buttons: frosted glass at rest, matching the hero social icons. */
+  .hero-btn.btn-ghost:not(:hover, :active),
+  .page-hero-actions .btn-ghost:not(:hover, :active) {
     border-color: color-mix(in oklab, var(--c-ink) 14%, transparent);
     background: color-mix(in oklab, var(--c-bg) 55%, transparent);
   }
-  .hero-btn.btn-ghost {
+  .hero-btn.btn-ghost,
+  .page-hero-actions .btn-ghost {
     -webkit-backdrop-filter: blur(14px) saturate(1.6);
     backdrop-filter: blur(14px) saturate(1.6);
   }
