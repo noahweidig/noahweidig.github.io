@@ -20,9 +20,9 @@
     "test": "node --test \"src/lib/*.test.ts\""
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
@@ -32,7 +32,7 @@
     "pagefind": "^1.6.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
-    "sharp": "^0.35.4",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }
 }
