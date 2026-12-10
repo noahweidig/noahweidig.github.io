@@ -733,7 +733,6 @@
   .hero-btn.btn-ghost:not(:hover, :active) {
     border-color: color-mix(in oklab, var(--c-ink) 14%, transparent);
     background: color-mix(in oklab, var(--c-bg) 55%, transparent);
-    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c-ink) 10%, transparent);
   }
   .hero-btn.btn-ghost {
     -webkit-backdrop-filter: blur(14px) saturate(1.6);
