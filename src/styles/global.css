@@ -729,6 +729,11 @@
     background: color-mix(in oklab, var(--c-ink) 86%, var(--c-bg));
     border-color: color-mix(in oklab, var(--c-ink) 86%, var(--c-bg));
   }
+  /* Hero secondary buttons: page background fill so the hero backdrop doesn't show through. */
+  .hero-btn.btn-ghost:not(:hover, :active),
+  .page-hero-actions .btn-ghost:not(:hover, :active) {
+    background: var(--c-bg);
+  }
 
   .btn-sm {
     padding: 0.42rem 0.85rem;
