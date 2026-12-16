@@ -616,11 +616,18 @@
   }
 
   .btn-primary {
-    background: var(--c-accent);
-    color: var(--c-accent-contrast);
+    background: #fff;
+    color: #000;
   }
   .btn-primary:hover {
-    background: color-mix(in oklab, var(--c-accent) 86%, black);
+    background: #e2e2e2;
+  }
+  :root[data-theme='light'] .btn-primary {
+    background: #000;
+    color: #fff;
+  }
+  :root[data-theme='light'] .btn-primary:hover {
+    background: #2a2a2a;
   }
 
   /* --- confirm morph: a form control (newsletter pill, contact send button)
@@ -704,35 +711,24 @@
     background: var(--c-matte-hover);
   }
 
-  /* Secondary button (the hero's second button, "View all" links, share and
-     copy buttons): outlined neutral, fills with ink (black/white per theme) on hover. */
+  /* Secondary button: matte grey fill, no outline. */
+  .btn-ghost,
   .btn-outline,
   .btn-wash,
   .page-hero-actions .btn-ghost,
   .hero-btn.btn-ghost {
-    background: transparent;
-    border-color: var(--c-line-strong);
+    background: var(--c-matte);
+    border-color: transparent;
     color: var(--c-ink);
   }
+  .btn-ghost:hover,
   .btn-outline:hover,
   .btn-wash:hover,
   .page-hero-actions .btn-ghost:hover,
   .hero-btn.btn-ghost:hover {
-    background: var(--c-ink);
-    border-color: var(--c-ink);
-    color: var(--c-bg);
-  }
-  .btn-outline:active,
-  .btn-wash:active,
-  .page-hero-actions .btn-ghost:active,
-  .hero-btn.btn-ghost:active {
-    background: color-mix(in oklab, var(--c-ink) 86%, var(--c-bg));
-    border-color: color-mix(in oklab, var(--c-ink) 86%, var(--c-bg));
-  }
-  /* Hero secondary buttons: page background fill so the hero backdrop doesn't show through. */
-  .hero-btn.btn-ghost:not(:hover, :active),
-  .page-hero-actions .btn-ghost:not(:hover, :active) {
-    background: var(--c-bg);
+    background: var(--c-matte-hover);
+    border-color: transparent;
+    color: var(--c-ink);
   }
 
   .btn-sm {
@@ -1590,8 +1586,8 @@
     display: inline-block;
   }
   :is(.btn-wash, .icon-tile)[data-copy][data-state='copied'] {
-    background: transparent;
-    border-color: var(--c-accent-ink);
+    background: var(--c-matte);
+    border-color: transparent;
     color: var(--c-accent-ink);
   }
 
@@ -1847,8 +1843,8 @@
   color: #11131a;
 }
 .cta-card .btn-outline:not(:hover) {
-  background: color-mix(in oklab, var(--c-card) 55%, transparent);
-  border-color: color-mix(in oklab, var(--c-ink) 40%, transparent);
+  background: var(--c-matte);
+  border-color: transparent;
 }
 .cta-card .btn-primary:hover {
   background: color-mix(in oklab, #fff 88%, var(--c-accent));
