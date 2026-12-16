@@ -7,7 +7,7 @@ import sharp from 'sharp';
 
 // [light, deep] gradient stops. Accent first so it lands on the most slugs.
 export const PALETTE = [
-  ['#8f9be0', '#4151b5'],
+  ['#86b8f3', '#1e68cc'],
   ['#9fe3b0', '#2f8f5b'],
   ['#f2a65a', '#c2492f'],
   ['#c7b3f0', '#6a4bc4'],
