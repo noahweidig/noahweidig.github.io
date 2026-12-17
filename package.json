@@ -28,9 +28,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.0",
     "pagefind": "^1.6.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3"
