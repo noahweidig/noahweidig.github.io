@@ -425,9 +425,20 @@
     text-transform: uppercase;
     color: var(--tint, var(--c-accent-ink));
   }
-  /* Solid accent blue, for a single highlighted word in a headline. */
+  /* Blue-to-teal gradient, for a single highlighted word in a headline. */
   .blue-grad {
-    color: var(--c-accent-ink);
+    background-image: linear-gradient(90deg, #4aa3ff, #2dd4bf);
+    background-clip: text;
+    color: transparent;
+  }
+  :root[data-theme='light'] .blue-grad {
+    background-image: linear-gradient(90deg, #1e68cc, #0f766e);
+  }
+  @media (forced-colors: active) {
+    .blue-grad {
+      background-image: none;
+      color: CanvasText;
+    }
   }
   /* --- display headings --- */
   .display-1 {
