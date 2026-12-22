@@ -1883,6 +1883,9 @@
 main:has(> .cta-band:last-child) + footer {
   margin-top: 0;
 }
+main:has(> .cta-band:last-child) + footer .footer-rule {
+  display: none;
+}
 
 /* Stat numbers count up from 0 as they scroll into view (no JS). The final
    value is also the static fallback where scroll timelines are unsupported. */
