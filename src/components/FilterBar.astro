@@ -1,31 +1,52 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   categories: string[];
   target: string;
   noun: string;
   total: number;
+  /** Adds "Most cited"; items need `data-cites`. */
+  citations?: boolean;
 }
-const { categories, target, noun, total } = Astro.props;
+const { categories, target, noun, total, citations = false } = Astro.props;
 ---
 
 <div
-  class="pill-row flex flex-wrap items-center gap-2"
+  class="flex flex-col gap-3 md:flex-row md:items-start md:gap-6"
   data-filter-bar
   data-filter-for={target}
   data-filter-noun={noun}
-  role="group"
-  aria-label={`Filter ${noun} by category`}
   data-reveal
 >
-  <button type="button" class="pill" data-filter="*" aria-pressed="true">
-    All
-  </button>
-  {categories.map((c) => (
-    <button type="button" class="pill" data-filter={c} aria-pressed="false">
-      {c}
+  <div
+    class="pill-row flex flex-wrap items-center gap-2 md:flex-1"
+    role="group"
+    aria-label={`Filter ${noun} by category`}
+  >
+    <button type="button" class="pill" data-filter="*" aria-pressed="true">
+      All
     </button>
-  ))}
-  <span class="ml-auto text-xs font-medium text-faint" data-filter-count aria-live="polite">
-    {total} {noun}
-  </span>
+    {categories.map((c) => (
+      <button type="button" class="pill" data-filter={c} aria-pressed="false">
+        {c}
+      </button>
+    ))}
+  </div>
+  <div class="flex shrink-0 items-center justify-between gap-4">
+    <span class="text-xs font-medium text-faint" data-filter-count aria-live="polite">
+      {total} {noun}
+    </span>
+    <span class="relative inline-flex items-center">
+      <select class="pill pill-select" data-sort aria-label={`Sort ${noun}`}>
+        <option value="newest" selected>
+          Newest first
+        </option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A–Z</option>
+        {citations && <option value="cited">Most cited</option>}
+      </select>
+      <Icon name="chevron" size={14} class="pointer-events-none absolute right-3 text-dim" />
+    </span>
+  </div>
 </div>

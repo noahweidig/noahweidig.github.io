@@ -21,6 +21,8 @@ const shot = shotFor(slug);
 <article
   class={cls}
   data-cats={categories.join('|')}
+  data-date={entry.data.date.getTime()}
+  data-title={title}
   data-reveal={reveal ? '' : undefined}
   style={`--reveal-delay:${Math.min(index, 5) * 60}ms`}
 >
