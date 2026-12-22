@@ -932,10 +932,6 @@
       padding: 1.5rem;
     }
   }
-  /* About page contact card. */
-  .cta-card {
-    padding: clamp(2rem, 6vw, 4.5rem) 1.5rem;
-  }
   /* The Altmetric donut in a citation chip is a small vendor-served image
      sized to sit on the chip's text baseline. */
   .badge-pair {
@@ -1830,37 +1826,7 @@
    Logo triad: blue, red and yellow carry the whole palette. Ambient glow,
    count-up numbers and view-transition tuning live here.
    ========================================================================= */
-.cta-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  box-shadow: none;
-  background: linear-gradient(
-    to top,
-    color-mix(in oklab, var(--c-accent) 38%, var(--c-card)),
-    var(--c-card) 85%
-  );
-}
-.cta-card .btn-primary {
-  background: #fff;
-  color: #11131a;
-}
-.cta-card .btn-outline:not(:hover) {
-  background: var(--c-matte);
-  border-color: transparent;
-}
-.cta-card .btn-primary:hover {
-  background: color-mix(in oklab, #fff 88%, var(--c-accent));
-}
-:root[data-theme='light'] .cta-card .btn-primary {
-  background: #11131a;
-  color: #fff;
-}
-:root[data-theme='light'] .cta-card .btn-primary:hover {
-  background: color-mix(in oklab, #11131a 85%, white);
-}
-
-/* Homepage contact band: full-bleed, flush against the footer. */
+/* Contact band (home, about): full-bleed, flush against the footer. */
 .cta-band {
   background: linear-gradient(20deg, #1d5fe0, #0a2a66);
   color: #fff;
