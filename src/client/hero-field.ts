@@ -1,19 +1,7 @@
 type Vec = [number, number, number];
 const THEMES = {
-  dark: {
-    rgb: '13,13,13',
-    mesh: 'rgba(140,170,210,0.11)',
-    colors: ['#1e68cc', '#4aa3ff', '#2dd4bf', '#8b7cf6', '#1e68cc', '#86b8f3'],
-    blend: 'lighter' as GlobalCompositeOperation,
-    glow: 0.14,
-  },
-  light: {
-    rgb: '255,255,255',
-    mesh: 'rgba(40,70,120,0.11)',
-    colors: ['#1e68cc', '#3b8ae0', '#0f766e', '#6d4fd6', '#1e68cc', '#5b9bd8'],
-    blend: 'source-over' as GlobalCompositeOperation,
-    glow: 0.1,
-  },
+  dark: { blend: 'lighter' as GlobalCompositeOperation, glow: 0.14 },
+  light: { blend: 'source-over' as GlobalCompositeOperation, glow: 0.1 },
 };
 
 /** Animated Aizawa attractor inside a wireframe sphere, behind the homepage hero. */
@@ -37,9 +25,15 @@ function field(cv: HTMLCanvasElement) {
     last = 0,
     time = 0,
     seed = 5;
-  let T = THEMES.dark;
+  let T = THEMES.dark,
+    mesh = '',
+    colors: string[] = [];
   const theme = () => {
     T = root.dataset.theme === 'light' ? THEMES.light : THEMES.dark;
+    const css = getComputedStyle(root);
+    const token = (name: string) => css.getPropertyValue(name).trim();
+    mesh = token('--c-field-mesh');
+    colors = [1, 2, 3, 4, 5, 6].map((n) => token(`--c-field-${n}`));
   };
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const lines = Array.from({ length: N }, (_, i) => ({
@@ -209,8 +203,7 @@ function field(cv: HTMLCanvasElement) {
     aim();
     g.globalCompositeOperation = 'source-over';
     g.globalAlpha = 1;
-    g.fillStyle = `rgb(${T.rgb})`;
-    g.fillRect(0, 0, W, H);
+    g.clearRect(0, 0, W, H);
     const P = ball.map((v) => cam(...v));
     g.beginPath();
     for (const [a, b] of edges) {
@@ -221,12 +214,12 @@ function field(cv: HTMLCanvasElement) {
         g.lineTo(...to(q));
       }
     }
-    g.strokeStyle = T.mesh;
+    g.strokeStyle = mesh;
     g.lineWidth = 1;
     g.stroke();
     g.globalCompositeOperation = T.blend;
     for (const l of lines) {
-      g.strokeStyle = T.colors[l.c]!;
+      g.strokeStyle = colors[l.c]!;
       for (let part = 0; part < 4; part++) {
         g.beginPath();
         let pen = false;
@@ -253,12 +246,6 @@ function field(cv: HTMLCanvasElement) {
     }
     g.globalAlpha = 1;
     g.globalCompositeOperation = 'source-over';
-    const r = g.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, Math.min(W * 0.55, 480));
-    r.addColorStop(0, `rgba(${T.rgb},0.85)`);
-    r.addColorStop(0.6, `rgba(${T.rgb},0.6)`);
-    r.addColorStop(1, `rgba(${T.rgb},0)`);
-    g.fillStyle = r;
-    g.fillRect(0, 0, W, H);
   }
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 1.5);
