@@ -5,7 +5,7 @@ const THEMES = {
 };
 
 /** Animated Aizawa attractor inside a wireframe sphere, behind the homepage hero. */
-function field(cv: HTMLCanvasElement) {
+async function field(cv: HTMLCanvasElement) {
   const root = document.documentElement;
   const g = cv.getContext('2d')!,
     still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,6 +27,8 @@ function field(cv: HTMLCanvasElement) {
     seed = 5;
   let T = THEMES.dark,
     mesh = '',
+    fade: CanvasGradient,
+    fadeR = 0,
     colors: string[] = [];
   const theme = () => {
     T = root.dataset.theme === 'light' ? THEMES.light : THEMES.dark;
@@ -63,13 +65,21 @@ function field(cv: HTMLCanvasElement) {
     l.p.copyWithin(3, 0, (LEN - 1) * 3);
     l.p.set(l.q, 0);
   };
-  lines.forEach((l, i) => {
+  // Yields between slices so startup never blocks the page for long.
+  const rest = () => new Promise<void>((done) => setTimeout(done));
+  let slice = performance.now();
+  for (const [i, l] of lines.entries()) {
     for (let n = 0; n < (i / N) * 3000; n++) step(l);
     for (let n = LEN - 1; n >= 0; n--) {
       step(l);
       l.p.set(l.q, n * 3);
     }
-  });
+    if (performance.now() - slice > 6) {
+      await rest();
+      slice = performance.now();
+    }
+  }
+  await rest();
 
   // icosphere wireframe
   const t = (1 + Math.sqrt(5)) / 2,
@@ -141,6 +151,7 @@ function field(cv: HTMLCanvasElement) {
   ].map((e) => e.split(',').map(Number) as [number, number]);
   const ball = V.map((v) => v.map((n) => n * 6) as Vec),
     P = new Float64Array(V.length * 3);
+  await rest();
 
   // camera flight: [position, target]
   const shots: [Vec, Vec][] = [
@@ -256,17 +267,26 @@ function field(cv: HTMLCanvasElement) {
         g.stroke();
       }
     }
+    // Fades the field behind the headline; a CSS mask would cost extra full-size layers.
     g.globalAlpha = 1;
-    g.globalCompositeOperation = 'source-over';
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = fade;
+    g.fillRect(W / 2 - fadeR, H * 0.42 - fadeR, fadeR * 2, fadeR * 2);
   }
   const size = () => {
     if (W === cv.clientWidth && H === cv.clientHeight) return;
-    const d = Math.min(devicePixelRatio || 1, 1.5);
     W = cv.clientWidth;
     H = cv.clientHeight;
+    // Caps the buffer at about 3.2 MP (13 MB) on very large screens.
+    const d = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(3.2e6 / (W * H || 1)));
     cv.width = W * d;
     cv.height = H * d;
     g.setTransform(d, 0, 0, d, 0, 0);
+    fadeR = Math.min(innerWidth * 0.55, 480);
+    fade = g.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, fadeR);
+    fade.addColorStop(0, 'rgb(0 0 0 / 0.85)');
+    fade.addColorStop(0.6, 'rgb(0 0 0 / 0.6)');
+    fade.addColorStop(1, 'rgb(0 0 0 / 0)');
     draw();
   };
   const loop = (now: number) => {
