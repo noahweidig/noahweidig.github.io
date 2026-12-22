@@ -1,0 +1,31 @@
+<div class="field-backdrop" aria-hidden="true">
+  <div></div>
+</div>
+
+<style>
+  /* Static backdrop; parent needs `relative isolate`. Faded behind the copy. */
+  .field-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: radial-gradient(
+      ellipse 75% 85% at 40% 45%,
+      color-mix(in srgb, black 20%, transparent) 20%,
+      black 75%
+    );
+  }
+  .field-backdrop > div {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      110deg,
+      var(--c-field-1),
+      var(--c-field-3) 45%,
+      var(--c-field-4) 75%,
+      var(--c-field-2)
+    );
+    mask: url('/hero-field.svg') center / cover no-repeat;
+    opacity: 0.6;
+  }
+</style>
