@@ -62,6 +62,9 @@ const altmetricTip = altmetric
         ],
   ]}
   data-cats={cats.join('|')}
+  data-date={d.date.getTime()}
+  data-title={d.title}
+  data-cites={dimensions?.timesCited ?? cites}
   data-cite-type={slugify(category)}
   data-reveal={compact ? undefined : ''}
 >
