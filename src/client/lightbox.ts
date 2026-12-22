@@ -2,6 +2,21 @@
 import { cleanups, on } from './dom';
 import { iconSvg } from './icon';
 
+/* An <img> can't have children, so it gets a wrapper to anchor the hover
+   badge. Hex logos are too small to carry one. */
+function addExpandBadge(img: HTMLImageElement) {
+  if (img.classList.contains('pkg-logo') || img.closest('.zoom-wrap')) return;
+  const target = img.closest('picture') ?? img;
+  const wrap = document.createElement('span');
+  wrap.className = 'zoom-wrap';
+  target.replaceWith(wrap);
+  wrap.append(target);
+  wrap.insertAdjacentHTML(
+    'beforeend',
+    `<span class="zoom-badge" aria-hidden="true">${iconSvg('maximize', 18, 2)}</span>`,
+  );
+}
+
 /* A custom viewer rather than a library: it inherits the site's surfaces and
    the whole thing is one dialog-less overlay with keyboard paging. */
 export function initLightbox() {
@@ -19,6 +34,7 @@ export function initLightbox() {
     if (!img.hasAttribute('tabindex')) img.tabIndex = 0;
     img.setAttribute('role', 'button');
     img.setAttribute('aria-label', `Enlarge image: ${img.alt}`);
+    addExpandBadge(img);
   });
 
   let box: HTMLElement | null = null;
