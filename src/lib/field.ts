@@ -18,7 +18,7 @@ export function fieldSvg(w = 1200, h = 520): string {
     const d = p.map((n, i) => n - eye[i]!) as Vec;
     const z = dot(d, fw);
     if (z < 0.25) return null;
-    return `${Math.round(w / 2 + (dot(d, rt) / z) * f)} ${Math.round(h / 2 - (dot(d, up) / z) * f)}`;
+    return `${(w / 2 + (dot(d, rt) / z) * f).toFixed(1)} ${(h / 2 - (dot(d, up) / z) * f).toFixed(1)}`;
   };
   const path = (points: (string | null)[], opacity: number) => {
     let d = '';
