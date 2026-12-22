@@ -169,33 +169,28 @@ const beyondWork = [
         <OrlandoMap class="aspect-4/3 md:aspect-21/9" />
       </div>
     </div>
+  </div>
 
-    <div
-      class="card cta-card relative mt-20 overflow-hidden p-8 text-center md:mt-24 md:p-14"
-      data-reveal
-    >
-      <p class="relative mx-auto max-w-[28ch] font-display text-2xl leading-snug text-balance md:text-4xl">
-        "The best spatial analysis still starts with{' '}
-        <span class="blue-grad">actually knowing the place</span>."
+  <section class="cta-band px-5 py-section text-center">
+    <div data-reveal>
+      <p class="mx-auto max-w-[28ch] font-display text-2xl leading-snug text-balance md:text-4xl">
+        "The best spatial analysis still starts with actually knowing the place."
       </p>
-      <p class="relative mt-6 text-dim">
+      <p class="lede mx-auto mt-6">
         If you want the CV-and-papers version of me, that lives on the{' '}
-        <a class="text-accent-ink underline underline-offset-3" href="/cv/">
+        <a class="underline underline-offset-3" href="/cv/">
           CV page
         </a>
         . This page is the rest of it.
       </p>
-      <div class="relative mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a class="btn btn-primary" href="/contact/">
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a class="btn" href="/contact/">
           <Icon name="mail" size={15} />
           Get in touch
         </a>
-        <a class="btn btn-outline" href={`mailto:${site.email}`}>
-          {site.email}
-        </a>
       </div>
     </div>
-  </div>
+  </section>
 </Base>
 
 <style>
