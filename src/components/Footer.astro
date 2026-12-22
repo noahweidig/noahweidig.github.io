@@ -119,17 +119,9 @@ const iconBtn =
 </footer>
 
 <style>
-  /* Blue rule across the top edge, fading out at both ends. */
   .footer-rule {
-    height: 3px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--c-accent) 20%,
-      var(--c-accent-ink) 50%,
-      var(--c-accent) 80%,
-      transparent
-    );
+    height: 1px;
+    background: var(--c-line);
   }
   /* Tailwind v4 puts every utility class (including hover: variants) inside
      `@layer utilities`, and an unlayered rule always outranks a layered one

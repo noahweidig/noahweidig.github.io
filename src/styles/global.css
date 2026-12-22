@@ -118,6 +118,13 @@
   --grid-line: rgb(255 255 255 / 0.06);
   --hero-glow: color-mix(in oklab, var(--c-accent) 42%, transparent);
   --hero-glow-2: color-mix(in oklab, var(--c-accent-ink) 12%, transparent);
+  --c-field-1: #1e68cc;
+  --c-field-2: #4aa3ff;
+  --c-field-3: #2dd4bf;
+  --c-field-4: #8b7cf6;
+  --c-field-5: #1e68cc;
+  --c-field-6: #86b8f3;
+  --c-field-mesh: rgb(140 170 210 / 0.11);
   color-scheme: dark;
 }
 
@@ -162,6 +169,13 @@
   --grid-line: rgb(20 25 40 / 0.045);
   --hero-glow: color-mix(in oklab, var(--c-accent) 18%, transparent);
   --hero-glow-2: color-mix(in oklab, var(--c-accent) 6%, transparent);
+  --c-field-1: #1e68cc;
+  --c-field-2: #3b8ae0;
+  --c-field-3: #0f766e;
+  --c-field-4: #6d4fd6;
+  --c-field-5: #1e68cc;
+  --c-field-6: #5b9bd8;
+  --c-field-mesh: rgb(40 70 120 / 0.11);
   color-scheme: light;
 }
 
@@ -918,20 +932,9 @@
       padding: 1.5rem;
     }
   }
-  /* Homepage contact card. */
+  /* About page contact card. */
   .cta-card {
     padding: clamp(2rem, 6vw, 4.5rem) 1.5rem;
-  }
-  .cta-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-accent-ink);
   }
   /* The Altmetric donut in a citation chip is a small vendor-served image
      sized to sit on the chip's text baseline. */
@@ -1855,6 +1858,33 @@
 }
 :root[data-theme='light'] .cta-card .btn-primary:hover {
   background: color-mix(in oklab, #11131a 85%, white);
+}
+
+/* Homepage contact band: full-bleed, flush against the footer. */
+.cta-band {
+  background: linear-gradient(20deg, #1d5fe0, #0a2a66);
+  color: #fff;
+}
+.cta-band .lede {
+  color: #e3edff;
+}
+.cta-band .btn {
+  background: #fff;
+  color: #0a2a66;
+  padding: 1rem 2.25rem;
+  font-size: 1.05rem;
+}
+.cta-band .btn:hover {
+  background: #e3edff;
+}
+.cta-band .btn:focus-visible {
+  outline-color: #fff;
+}
+main:has(> .cta-band:last-child) + footer {
+  margin-top: 0;
+}
+main:has(> .cta-band:last-child) + footer .footer-rule {
+  display: none;
 }
 
 /* Stat numbers count up from 0 as they scroll into view (no JS). The final
