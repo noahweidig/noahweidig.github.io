@@ -397,41 +397,6 @@ const faqs = [
     </div>
   </section>
 
-  <!-- cta -->
-  <section class="shell scroll-mt-24 py-section cv-auto" id="cta">
-    <div class="card cta-card mx-auto text-center" data-reveal>
-      <p class="cta-kicker">Open to data science &amp; GIS roles</p>
-      <h2 class="mx-auto mt-4 max-w-[20ch] font-display text-[clamp(2rem,1.3rem+2.8vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-balance">
-        Let's talk about spatial problems <span class="blue-grad">worth solving</span>.
-      </h2>
-      <p class="lede mx-auto mt-5 max-w-[40ch] text-dim">
-        Looking for <strong class="text-ink">data scientist</strong> and{' '}
-        <strong class="text-ink">GIS analyst</strong> roles where rigorous spatial analysis drives
-        real decisions.
-      </p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a class="btn btn-primary" href="/contact/">
-          <Icon name="mail" size={16} />
-          Get in touch
-        </a>
-        <a class="btn btn-outline" href={site.resume} target="_blank" rel="noopener">
-          <Icon name="download" size={16} />
-          Resume
-          <span class="sr-only-nw">(PDF, opens in a new tab)</span>
-        </a>
-      </div>
-      <p class="mt-6">
-        <span class="chip">Replies within 24 hours</span>
-      </p>
-      <p class="mt-4 text-small text-dim">
-        or email{' '}
-        <a class="text-ink underline underline-offset-4" href={`mailto:${site.email}`}>
-          {site.email}
-        </a>
-      </p>
-    </div>
-  </section>
-
   <!-- faq -->
   <section class="shell scroll-mt-24 py-section cv-auto" id="faq">
     <SectionHead
@@ -477,5 +442,17 @@ const faqs = [
         })),
       })}
     ></script>
+  </section>
+  <!-- cta -->
+  <section class="cta-band scroll-mt-24 px-5 py-section text-center" id="cta">
+    <div data-reveal>
+      <h2 class="mx-auto max-w-[20ch] font-display text-[clamp(2.4rem,1.3rem+4.4vw,4.4rem)] leading-[1.05] font-semibold tracking-tight text-balance">
+        Let's solve spatial problems.
+      </h2>
+      <p class="lede mx-auto mt-5 max-w-[46ch]">Open to data scientist and GIS analyst roles.</p>
+      <a class="btn mt-8" href="/contact/">
+        Get in touch
+      </a>
+    </div>
   </section>
 </Base>
