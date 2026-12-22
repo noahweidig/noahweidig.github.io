@@ -425,9 +425,20 @@
     text-transform: uppercase;
     color: var(--tint, var(--c-accent-ink));
   }
-  /* Solid accent blue, for a single highlighted word in a headline. */
+  /* Blue-to-teal gradient, for a single highlighted word in a headline. */
   .blue-grad {
-    color: var(--c-accent-ink);
+    background-image: linear-gradient(90deg, #4aa3ff, #2dd4bf);
+    background-clip: text;
+    color: transparent;
+  }
+  :root[data-theme='light'] .blue-grad {
+    background-image: linear-gradient(90deg, #1e68cc, #0f766e);
+  }
+  @media (forced-colors: active) {
+    .blue-grad {
+      background-image: none;
+      color: CanvasText;
+    }
   }
   /* --- display headings --- */
   .display-1 {
@@ -730,24 +741,35 @@
     background: var(--c-matte-hover);
   }
 
-  /* Secondary button: matte grey fill, no outline. */
-  .btn-ghost,
+  /* Secondary button (the hero's second button, "View all" links, share and
+     copy buttons): outlined neutral, fills with ink (black/white per theme) on hover. */
   .btn-outline,
   .btn-wash,
   .page-hero-actions .btn-ghost,
   .hero-btn.btn-ghost {
-    background: var(--c-matte);
-    border-color: transparent;
+    background: transparent;
+    border-color: var(--c-line-strong);
     color: var(--c-ink);
   }
-  .btn-ghost:hover,
   .btn-outline:hover,
   .btn-wash:hover,
   .page-hero-actions .btn-ghost:hover,
   .hero-btn.btn-ghost:hover {
-    background: var(--c-matte-hover);
-    border-color: transparent;
-    color: var(--c-ink);
+    background: var(--c-ink);
+    border-color: var(--c-ink);
+    color: var(--c-bg);
+  }
+  .btn-outline:active,
+  .btn-wash:active,
+  .page-hero-actions .btn-ghost:active,
+  .hero-btn.btn-ghost:active {
+    background: color-mix(in oklab, var(--c-ink) 86%, var(--c-bg));
+    border-color: color-mix(in oklab, var(--c-ink) 86%, var(--c-bg));
+  }
+  /* Hero secondary buttons: page background fill so the hero backdrop doesn't show through. */
+  .hero-btn.btn-ghost:not(:hover, :active),
+  .page-hero-actions .btn-ghost:not(:hover, :active) {
+    background: var(--c-bg);
   }
 
   .btn-sm {
@@ -1599,8 +1621,8 @@
     display: inline-block;
   }
   :is(.btn-wash, .icon-tile)[data-copy][data-state='copied'] {
-    background: var(--c-matte);
-    border-color: transparent;
+    background: transparent;
+    border-color: var(--c-accent-ink);
     color: var(--c-accent-ink);
   }
 
