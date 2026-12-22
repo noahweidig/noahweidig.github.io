@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import { socials } from '../lib/site';
-import Topo from './Topo.astro';
 ---
 
 <section
@@ -9,7 +8,7 @@ import Topo from './Topo.astro';
   id="hero"
   data-hero
 >
-  <Topo />
+  <canvas class="absolute inset-0 -z-10 size-full" data-hero-field aria-hidden="true"></canvas>
   <div class="shell relative pt-16 pb-16 text-center md:pt-18 md:pb-24 lg:pt-20 lg:pb-32">
     <h1 class="hero-title font-display font-semibold">
       <span class="hero-line" data-reveal>
@@ -64,29 +63,11 @@ import Topo from './Topo.astro';
   </div>
 </section>
 
+<script>
+  import '../client/hero-field';
+</script>
+
 <style>
-  /* CSS-only backdrop: accent bloom + build-time contour SVG. No JS or images. */
-  #hero::before,
-  #hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-  #hero::before {
-    background: radial-gradient(60% 60% at 50% 40%, var(--hero-glow), transparent 70%);
-  }
-  #hero::after {
-    background:
-      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 64px 64px,
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 64px 64px;
-    mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, black 10%, transparent 75%);
-  }
-  /* Contours replace the grid; revealed once from the centre, then static. */
-  #hero::after {
-    display: none;
-  }
   /* Sized from the viewport so the longest line never wraps. */
   .hero-title {
     font-size: clamp(2rem, calc((100vw - 4rem) / 9.4), 6rem);
