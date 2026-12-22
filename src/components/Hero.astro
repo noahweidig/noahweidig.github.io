@@ -68,6 +68,15 @@ import { socials } from '../lib/site';
 </script>
 
 <style>
+  /* Fades the backdrop behind the headline. */
+  [data-hero-field] {
+    mask-image: radial-gradient(
+      circle min(55vw, 480px) at 50% 42%,
+      color-mix(in srgb, black 15%, transparent),
+      color-mix(in srgb, black 40%, transparent) 60%,
+      black
+    );
+  }
   /* Sized from the viewport so the longest line never wraps. */
   .hero-title {
     font-size: clamp(2rem, calc((100vw - 4rem) / 9.4), 6rem);
