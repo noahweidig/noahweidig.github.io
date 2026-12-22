@@ -1085,7 +1085,8 @@
   }
 
   .prose-nw figure > figcaption,
-  .prose-nw img + em {
+  .prose-nw img + em,
+  .prose-nw .zoom-wrap + em {
     color: var(--c-faint);
     font-size: var(--text-compact);
   }
@@ -1698,6 +1699,41 @@
      overlay, so the picture itself is never dimmed. */
   .zoomable {
     cursor: zoom-in;
+  }
+  .zoom-wrap {
+    position: relative;
+    display: block;
+  }
+  .zoom-badge {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(0 0 0 / 0.6);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    /* Clicks fall through to the image, which owns the handler. */
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity var(--dur-fast) var(--ease-out-soft),
+      transform var(--dur-fast) var(--ease-out-soft);
+  }
+  .zoom-wrap:is(:hover, :has(:focus-visible)) .zoom-badge {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: none) {
+    .zoom-badge {
+      display: none;
+    }
   }
 
   /* --- search hit marks ---
