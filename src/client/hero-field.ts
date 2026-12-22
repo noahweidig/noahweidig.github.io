@@ -45,14 +45,18 @@ function field(cv: HTMLCanvasElement) {
   }));
   type Line = (typeof lines)[number];
   const step = (l: Line) => {
-    const [x, y, z] = l.q,
+    const q = l.q,
+      x = q[0],
+      y = q[1],
+      z = q[2],
       h = DT * l.v;
-    l.q = [
-      x + h * ((z - B) * x - D * y),
-      y + h * (D * x + (z - B) * y),
-      z + h * (C + A * z - (z * z * z) / 3 - (x * x + y * y) * (1 + E * z) + F * z * x * x * x),
-    ];
-    if (!(Math.hypot(...l.q) < 4.5)) l.q = [0.1, 0, 0];
+    const a = x + h * ((z - B) * x - D * y),
+      b = y + h * (D * x + (z - B) * y),
+      c = z + h * (C + A * z - (z * z * z) / 3 - (x * x + y * y) * (1 + E * z) + F * z * x * x * x);
+    const ok = a * a + b * b + c * c < 4.5 * 4.5;
+    q[0] = ok ? a : 0.1;
+    q[1] = ok ? b : 0;
+    q[2] = ok ? c : 0;
   };
   const push = (l: Line) => {
     step(l);
@@ -61,7 +65,10 @@ function field(cv: HTMLCanvasElement) {
   };
   lines.forEach((l, i) => {
     for (let n = 0; n < (i / N) * 3000; n++) step(l);
-    for (let n = 0; n < LEN; n++) push(l);
+    for (let n = LEN - 1; n >= 0; n--) {
+      step(l);
+      l.p.set(l.q, n * 3);
+    }
   });
 
   // icosphere wireframe
@@ -132,7 +139,8 @@ function field(cv: HTMLCanvasElement) {
       ),
     ),
   ].map((e) => e.split(',').map(Number) as [number, number]);
-  const ball = V.map((v) => v.map((n) => n * 6) as Vec);
+  const ball = V.map((v) => v.map((n) => n * 6) as Vec),
+    P = new Float64Array(V.length * 3);
 
   // camera flight: [position, target]
   const shots: [Vec, Vec][] = [
@@ -187,31 +195,35 @@ function field(cv: HTMLCanvasElement) {
     up = cross(rt, fw);
     f = Math.max(W, H) * 0.62;
   };
-  const cam = (x: number, y: number, z: number): Vec => {
+  // Writes [screen x, screen y, depth] to `o`; reused so frames don't allocate.
+  const o = new Float64Array(3);
+  const cam = (x: number, y: number, z: number) => {
     const a = x - eye[0],
       b = y - eye[1],
-      c = z - eye[2];
-    return [
-      a * rt[0] + b * rt[1] + c * rt[2],
-      a * up[0] + b * up[1] + c * up[2],
-      a * fw[0] + b * fw[1] + c * fw[2],
-    ];
+      c = z - eye[2],
+      d = a * fw[0] + b * fw[1] + c * fw[2];
+    o[0] = W / 2 + ((a * rt[0] + b * rt[1] + c * rt[2]) / d) * f;
+    o[1] = H / 2 - ((a * up[0] + b * up[1] + c * up[2]) / d) * f;
+    o[2] = d;
   };
-  const to = (p: Vec): [number, number] => [W / 2 + (p[0] / p[2]) * f, H / 2 - (p[1] / p[2]) * f];
 
   function draw() {
     aim();
     g.globalCompositeOperation = 'source-over';
     g.globalAlpha = 1;
     g.clearRect(0, 0, W, H);
-    const P = ball.map((v) => cam(...v));
+    for (let i = 0; i < ball.length; i++) {
+      const v = ball[i]!;
+      cam(v[0], v[1], v[2]);
+      P.set(o, i * 3);
+    }
     g.beginPath();
-    for (const [a, b] of edges) {
-      const p = P[a]!,
-        q = P[b]!;
-      if (p[2] > 0.3 && q[2] > 0.3) {
-        g.moveTo(...to(p));
-        g.lineTo(...to(q));
+    for (const e of edges) {
+      const p = e[0] * 3,
+        q = e[1] * 3;
+      if (P[p + 2]! > 0.3 && P[q + 2]! > 0.3) {
+        g.moveTo(P[p]!, P[p + 1]!);
+        g.lineTo(P[q]!, P[q + 1]!);
       }
     }
     g.strokeStyle = mesh;
@@ -224,13 +236,13 @@ function field(cv: HTMLCanvasElement) {
         g.beginPath();
         let pen = false;
         for (let i = (part * LEN) / 4; i <= Math.min(LEN - 1, ((part + 1) * LEN) / 4); i++) {
-          const c = cam(l.p[i * 3]!, l.p[i * 3 + 1]!, l.p[i * 3 + 2]!);
-          if (c[2] < 0.25) {
+          cam(l.p[i * 3]!, l.p[i * 3 + 1]!, l.p[i * 3 + 2]!);
+          if (o[2]! < 0.25) {
             pen = false;
             continue;
           }
-          if (pen) g.lineTo(...to(c));
-          else g.moveTo(...to(c));
+          if (pen) g.lineTo(o[0]!, o[1]!);
+          else g.moveTo(o[0]!, o[1]!);
           pen = true;
         }
         const a = l.a * (1 - part / 4) ** 1.2;
@@ -248,6 +260,7 @@ function field(cv: HTMLCanvasElement) {
     g.globalCompositeOperation = 'source-over';
   }
   const size = () => {
+    if (W === cv.clientWidth && H === cv.clientHeight) return;
     const d = Math.min(devicePixelRatio || 1, 1.5);
     W = cv.clientWidth;
     H = cv.clientHeight;
@@ -287,6 +300,7 @@ function field(cv: HTMLCanvasElement) {
   io.observe(cv);
   still.addEventListener('change', go);
   size();
+  if (!still.matches) cv.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease-out' });
   go();
 }
 
