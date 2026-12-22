@@ -13,6 +13,11 @@ export const scriptIcons: Record<string, { viewBox: string; body: string; stroke
     body: '<path d="M13 4v16M17 4v16M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/>',
     stroke: true,
   },
+  maximize: {
+    viewBox: '0 0 24 24',
+    body: '<path d="M15 3h6v6m0-6-7 7M3 21l7-7m-1 7H3v-6"/>',
+    stroke: true,
+  },
   left: { viewBox: '0 0 24 24', body: '<path d="m15 18-6-6 6-6"/>', stroke: true },
   right: { viewBox: '0 0 24 24', body: '<path d="m9 18 6-6-6-6"/>', stroke: true },
   layers: {
