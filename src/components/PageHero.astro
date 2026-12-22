@@ -1,6 +1,6 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
-import Topo from './Topo.astro';
+import FieldBackdrop from './FieldBackdrop.astro';
 import { tintFor } from '../lib/tint';
 import { vtName } from '../lib/format';
 
@@ -43,7 +43,7 @@ const vt = /^\/projects\/[^/]+\/?$/.test(Astro.url.pathname)
     compact && 'page-hero-compact',
   ]}
 >
-  <Topo />
+  <FieldBackdrop />
   <div class:list={['shell page-hero-inner', hasAside && 'has-aside']}>
     <div class="page-hero-copy">
       <Breadcrumbs trail={trail} current={title} />
