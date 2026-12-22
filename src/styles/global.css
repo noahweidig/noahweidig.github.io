@@ -335,6 +335,11 @@
   select {
     font-size: max(1rem, var(--text-body-lg)) !important;
   }
+  @media (min-width: 48rem) and (pointer: fine) {
+    select.pill-select {
+      font-size: var(--text-small) !important;
+    }
+  }
 
   ::selection {
     background: color-mix(in oklab, var(--c-accent) 35%, transparent);
@@ -975,7 +980,7 @@
       display: none;
     }
     /* overflow-x:auto also clips y; give fractional pill heights room on iOS. */
-    .pill-row[data-filter-bar] {
+    [data-filter-bar] .pill-row {
       padding-block: 3px;
       margin-block: -3px;
     }
@@ -983,6 +988,14 @@
       flex-shrink: 0;
       white-space: nowrap;
     }
+  }
+  .pill-select {
+    appearance: none;
+    padding-right: 2.25rem;
+  }
+  .pill-select option {
+    background: var(--c-card);
+    color: var(--c-ink);
   }
   .pill:hover {
     color: var(--c-ink);
