@@ -10,10 +10,6 @@ links:
     href: 'https://noahweidig.com/wordcloud/'
     variant: primary
     external: true
-  - label: 'GitHub'
-    href: 'https://github.com/noahweidig/wordcloud'
-    variant: ghost
-    external: true
 image-alt: 'WordCloud Studio generating a word cloud'
 ---
 

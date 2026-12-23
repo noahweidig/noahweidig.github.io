@@ -11,10 +11,6 @@ links:
     href: 'https://noahweidig.com/framelab'
     variant: primary
     external: true
-  - label: 'GitHub'
-    href: 'https://github.com/noahweidig/framelab'
-    variant: ghost
-    external: true
 image-alt: 'FrameLab wrapping a screenshot in a browser window'
 ---
 
