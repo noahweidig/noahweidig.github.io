@@ -321,11 +321,12 @@ async function fetchCitationCounts(dois) {
   const unique = [...new Set(dois.map(normalizeDoi).filter(Boolean))];
   if (!unique.length) return new Map();
   const out = new Map();
+  const mailto = OPENALEX_MAILTO ? '&mailto=' + encodeURIComponent(OPENALEX_MAILTO) : '';
   for (let i = 0; i < unique.length; i += 40) {
     const chunk = unique.slice(i, i + 40);
     const url =
       `https://api.openalex.org/works?per-page=50&select=doi,cited_by_count,open_access` +
-      `&filter=doi:${chunk.map(encodeURIComponent).join('|')}${OPENALEX_MAILTO ? `&mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : ''}`;
+      `&filter=doi:${chunk.map(encodeURIComponent).join('|')}${mailto}`;
     const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
     if (!res.ok) throw new Error(`OpenAlex API error (${res.status})`);
     const page = await res.json();
