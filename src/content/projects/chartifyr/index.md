@@ -11,10 +11,6 @@ links:
     href: 'https://noahweidig.com/chartifyr/'
     variant: primary
     external: true
-  - label: 'GitHub'
-    href: 'https://github.com/noahweidig/chartifyr'
-    variant: ghost
-    external: true
 image-alt: 'The ChartifyR tutorial site'
 ---
 
