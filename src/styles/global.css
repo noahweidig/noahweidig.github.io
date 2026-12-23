@@ -1152,19 +1152,32 @@
     letter-spacing: 0.06em;
   }
 
-  /* --- pills (tech stack, worked with) ---
+  /* --- tech stack chips, masked icons ---
      The icons are single-color SVGs drawn as a mask, so they take the text
      color in either theme with no filter. */
-  .tag-pill {
+  .tech-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.75rem;
     border: 1px solid var(--c-line);
-    border-radius: 9999px;
+    border-radius: var(--radius-sm);
+    background: var(--c-raised);
     font-size: var(--text-small);
     line-height: 1.25;
     color: var(--c-ink);
+    transition: opacity var(--dur-fast);
+  }
+  .tech-chip .tech-ic {
+    background: var(--tint);
+    opacity: 1;
+  }
+  .tech-chip[data-miss] {
+    opacity: 0.25;
+  }
+  .tech-chip[data-hit] {
+    border-color: var(--tint);
   }
   .tech-ic {
     display: block;
