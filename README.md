@@ -13,8 +13,6 @@
   <a href="https://noahweidig.com/publications">Publications</a>
   &nbsp;•&nbsp;
   <a href="https://noahweidig.substack.com">Substack</a>
-  &nbsp;•&nbsp;
-  <a href="https://noahweidig.com/contact/">noahweidig.com/contact</a>
 </p>
 
 ![demo](https://raw.githubusercontent.com/noahweidig/noahweidig.github.io/main/public/media/noahweidigcom.webp)

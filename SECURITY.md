@@ -16,10 +16,8 @@ those providers directly.
 ## Reporting a Vulnerability
 
 Please report privately rather than opening a public issue:
-
-- **Preferred:** [open a private security advisory](https://github.com/noahweidig/noahweidig.github.io/security/advisories/new)
-  on this repository's Security tab.
-- **Alternative:** email <noahweidig.com/contact>.
+[open a private security advisory](https://github.com/noahweidig/noahweidig.github.io/security/advisories/new)
+on this repository's Security tab.
 
 Include what you found, where, and the steps to reproduce it.
 

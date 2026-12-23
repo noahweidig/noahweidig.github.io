@@ -52,10 +52,10 @@ export function initContactForm() {
         show(true);
         setTimeout(() => redo?.focus(), 350);
       } else {
-        say('That did not send. Email noahweidig.com/contact directly and it will reach me.', false);
+        say('That did not send. Please try again, or book a call instead.', false);
       }
     } catch {
-      say('Network trouble. Email noahweidig.com/contact directly and it will reach me.', false);
+      say('Network trouble. Please check your connection and try again.', false);
     } finally {
       submit?.removeAttribute('disabled');
       delete form.dataset.sending;

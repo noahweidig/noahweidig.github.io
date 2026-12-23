@@ -4,7 +4,6 @@ export const site = {
   name: 'Noah Weidig',
   role: 'GIS Analyst & Data Scientist',
   url: 'https://noahweidig.com',
-  email: 'noahweidig.com/contact',
   location: 'Orlando, FL',
   booking: 'https://cal.com/noahweidig/meet',
   newsletter: 'https://noahweidig.substack.com',

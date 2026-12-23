@@ -309,7 +309,7 @@ function buildSlug(creators, title, year) {
 // already committed in the frontmatter are kept, so a bad API day can never
 // wipe the impact numbers off the publications page. Entries without a DOI —
 // talks, media, most presentations — simply have no count.
-const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO || 'noahweidig.com/contact';
+const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO || '';
 
 const normalizeDoi = (doi) =>
   String(doi || '')
@@ -325,7 +325,7 @@ async function fetchCitationCounts(dois) {
     const chunk = unique.slice(i, i + 40);
     const url =
       `https://api.openalex.org/works?per-page=50&select=doi,cited_by_count,open_access` +
-      `&filter=doi:${chunk.map(encodeURIComponent).join('|')}&mailto=${encodeURIComponent(OPENALEX_MAILTO)}`;
+      `&filter=doi:${chunk.map(encodeURIComponent).join('|')}${OPENALEX_MAILTO ? `&mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : ''}`;
     const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
     if (!res.ok) throw new Error(`OpenAlex API error (${res.status})`);
     const page = await res.json();

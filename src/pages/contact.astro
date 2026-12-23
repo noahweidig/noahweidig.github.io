@@ -7,7 +7,6 @@ import Icon from '../components/Icon.astro';
 import { site } from '../lib/site';
 
 const facts = [
-  { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
   { icon: 'pin', label: 'Location', value: 'Orlando, Florida' },
   { icon: 'briefcase', label: 'Open to', value: 'Data science & GIS roles, collaborations' },
   { icon: 'calendar', label: 'Book a call', value: 'cal.com/noahweidig', href: site.booking },
@@ -16,23 +15,19 @@ const facts = [
 
 <Base
   title="Get in touch"
-  description="Email me, book a call, or send a message — I reply within 24 hours."
+  description="Book a call or send a message — I reply within 24 hours."
   filters={{ section: 'Page' }}
 >
   <PageHero
     title="Get in touch"
     kicker="Contact"
     icon="mail"
-    intro="Email me, book a call, or send a message — I reply within 24 hours."
+    intro="Book a call or send a message — I reply within 24 hours."
     hasActions
     hasAside
   >
     <Fragment slot="actions">
-      <a class="btn btn-primary" href={`mailto:${site.email}`}>
-        {site.email}
-        <Icon name="mail" size={14} />
-      </a>
-      <a class="btn btn-ghost" href={site.booking} target="_blank" rel="noopener">
+      <a class="btn btn-primary" href={site.booking} target="_blank" rel="noopener">
         Book a call
         <Icon name="calendar" size={14} />
         <span class="sr-only-nw"> (opens in a new tab)</span>
@@ -41,7 +36,6 @@ const facts = [
     <HeroPanel slot="aside" title="Quick facts">
       <ul class="grid">
         {[
-          ['mail', site.email],
           ['pin', site.location],
           ['clock', 'Replies within 24 hours'],
         ].map(([icon, text]) => (
