@@ -39,8 +39,6 @@ I leverage remote sensing, GIS, and data science to translate complex data into 
 
 Currently a **GIS & Remote Sensing Research Associate** at the University of Florida, with a focus on wildland-urban interface (WUI) risk, land-use change, and spatial decision-making.
 
-Actively seeking **Data Scientist** or **GIS Analyst** roles.
-
 📄 [Download Resume](https://noahweidig.com/resume.pdf)
 
 ### Where the content lives
