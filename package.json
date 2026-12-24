@@ -22,13 +22,13 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
-    "tailwindcss": "^4.3.3"
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
-    "js-yaml": "^5.6.0",
+    "js-yaml": "^5.6.1",
     "pagefind": "^1.6.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
