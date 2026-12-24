@@ -289,8 +289,8 @@ function field(cv: OffscreenCanvas) {
       g.setTransform(size.d, 0, 0, size.d, 0, 0);
       fadeR = Math.min(size.vw * 0.55, 480);
       fade = g.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, fadeR);
-      fade.addColorStop(0, 'rgb(0 0 0 / 0.85)');
-      fade.addColorStop(0.6, 'rgb(0 0 0 / 0.6)');
+      fade.addColorStop(0, 'color-mix(in srgb, black 85%, transparent)');
+      fade.addColorStop(0.6, 'color-mix(in srgb, black 60%, transparent)');
       fade.addColorStop(1, 'transparent');
     }
     if (W && (palette || size)) draw();
