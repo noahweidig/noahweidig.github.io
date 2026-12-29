@@ -1,4 +1,16 @@
 {
+  "alexander-shifting-forest-25": {
+    "kind": "art"
+  },
+  "borenstein-georgia-blaze-26": {
+    "kind": "art"
+  },
+  "carl-rumble-cogongrass-24": {
+    "kind": "art"
+  },
+  "donovan-changing-large-24": {
+    "kind": "art"
+  },
   "donovan-changing-large-25": {
     "kind": "video",
     "source": "https://vimeo.com/1125882277"
@@ -10,6 +22,15 @@
     "kind": "video",
     "source": "https://www.youtube.com/watch?v=vdZSXsaz7c0"
   },
+  "donovan-referee-report-25": {
+    "kind": "art"
+  },
+  "donovan-unravelling-changing-25-afg4": {
+    "kind": "art"
+  },
+  "donovan-unravelling-changing-25-jebk": {
+    "kind": "art"
+  },
   "fernandez-changing-large-25": {
     "kind": "page",
     "source": "https://mailchi.mp/southernfireexchange/fire-lines-volume-14-issue-9436916"
@@ -20,9 +41,18 @@
   "ivey-woody-cover-24": {
     "kind": "pdf"
   },
+  "ivey-woody-cover-25-jt88": {
+    "kind": "art"
+  },
+  "ivey-woody-cover-25-kv2m": {
+    "kind": "art"
+  },
   "ivory-ii-fueling-fire-26": {
     "kind": "page",
     "source": "https://doi.org/10.1186/s42408-026-00574-5"
+  },
+  "ivory-ii-southeastern-myotis-25": {
+    "kind": "art"
   },
   "lester-wildfire-surges-24": {
     "kind": "page",
@@ -32,13 +62,43 @@
     "kind": "video",
     "source": "https://www.youtube.com/watch?v=HdklLrpJKkM"
   },
+  "weidig-burning-boundaries-26": {
+    "kind": "art"
+  },
   "weidig-changing-large-24-gmcj": {
     "kind": "pdf"
+  },
+  "weidig-changing-large-24-y29q": {
+    "kind": "art"
+  },
+  "weidig-fire-fringe-25-f839": {
+    "kind": "art"
+  },
+  "weidig-fire-fringe-25-l22z": {
+    "kind": "art"
+  },
+  "weidig-goldilocks-principle-21-k7hj": {
+    "kind": "art"
+  },
+  "weidig-goldilocks-principle-21-w24i": {
+    "kind": "art"
   },
   "weidig-goldilocks-principle-22": {
     "kind": "pdf"
   },
+  "weidig-inflammation-mediated-22": {
+    "kind": "art"
+  },
+  "weidig-key-drivers-25": {
+    "kind": "art"
+  },
+  "weidig-large-wildfire-24": {
+    "kind": "art"
+  },
   "weidig-patterns-drivers-25": {
     "kind": "pdf"
+  },
+  "weidig-r-markdown-24": {
+    "kind": "art"
   }
 }
