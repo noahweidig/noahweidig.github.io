@@ -3,11 +3,15 @@ title: 1st Place, Undergraduate Student Poster Competition
 date: '2021-01-01'
 description: Entomological Society of America · $75
 image: './featured.webp'
-image-alt: 1st Place Undergraduate Student Poster Competition award
+image-alt: ESA 2021 results slide listing Noah Weidig as first place
 links:
   - label: 'Source'
     href: 'https://entsoc.org/sites/default/files/files/files/Sections/MUVE/Newsletter/MUVE-December-2021-Newsletter.pdf'
     variant: primary
+    external: true
+  - label: 'View PDF'
+    href: '/awards/poster-competition-1st-place/esa-2021-student-competition-results.pdf'
+    variant: ghost
     external: true
 ---
 
