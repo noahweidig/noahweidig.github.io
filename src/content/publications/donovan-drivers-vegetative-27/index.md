@@ -8,12 +8,17 @@ pub-venue: "Ecology and Evolution"
 pub-details: "vol. 17, no. 1, pp. e74961"
 pub-doi: "10.1002/ece3.74961"
 pub-url: "https://onlinelibrary.wiley.com/doi/abs/10.1002/ece3.74961"
+pub-pdf: "/publications/donovan-drivers-vegetative-27/donovan-drivers-vegetative-27.pdf"
 pub-listed: "yes"
 citation: "Donovan, V. M., Wonkka, C. L., Ivey, M. A., **Weidig, N. C.**, Carl, N., McKeithen, J. & Miller, D. L. (2027). *Ecology and Evolution*, vol. 17, no. 1, pp. e74961."
 links:
   - label: "DOI"
     href: "https://doi.org/10.1002/ece3.74961"
     variant: primary
+    external: true
+  - label: "View PDF"
+    href: "/publications/donovan-drivers-vegetative-27/donovan-drivers-vegetative-27.pdf"
+    variant: ghost
     external: true
   - label: "BibTeX"
     href: "/publications/donovan-drivers-vegetative-27/cite.bib"
