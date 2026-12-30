@@ -436,7 +436,7 @@ const isActive = (href: string) => {
     overflow: hidden;
     overscroll-behavior: none;
   }
-  /* Solid at the top of the page; frosted glass with a hairline once scrolled. */
+  /* Solid at the top of the page; on desktop, frosted glass once scrolled. */
   .nav-glass {
     background-color: var(--c-bg);
     border-bottom: 1px solid var(--c-line);
@@ -444,11 +444,15 @@ const isActive = (href: string) => {
       background-color var(--dur-base) var(--ease-out-soft),
       border-color var(--dur-base) var(--ease-out-soft);
   }
-  :global(html[data-scrolled]) .nav-glass {
-    background-color: color-mix(in oklab, var(--c-bg) 72%, transparent);
-    border-bottom-color: color-mix(in oklab, var(--c-line) 80%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    backdrop-filter: blur(18px) saturate(1.6);
+  /* Not on phones or tablets: iOS Safari only fills the status bar area above a fixed
+     bar when the bar has no backdrop-filter; otherwise the page shows there. */
+  @media (min-width: 64rem) and (hover: hover) {
+    :global(html[data-scrolled]) .nav-glass {
+      background-color: color-mix(in oklab, var(--c-bg) 72%, transparent);
+      border-bottom-color: color-mix(in oklab, var(--c-line) 80%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .nav-glass {
@@ -483,10 +487,12 @@ const isActive = (href: string) => {
   :global(:root) .nav-glass:has(.nav-group[data-open])::before {
     background-color: var(--c-bg);
   }
-  :global(html[data-scrolled]) .nav-glass:has(.nav-group[data-open])::before {
-    background-color: color-mix(in oklab, var(--c-bg) 72%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    backdrop-filter: blur(18px) saturate(1.6);
+  @media (min-width: 64rem) and (hover: hover) {
+    :global(html[data-scrolled]) .nav-glass:has(.nav-group[data-open])::before {
+      background-color: color-mix(in oklab, var(--c-bg) 72%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+    }
   }
   /* No hover tile on the bar's icon buttons. Resting is a step off full ink, so
      hover reads lighter in dark theme and darker in light theme. */
