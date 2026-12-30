@@ -17,6 +17,16 @@ const stats = [
   { value: states.size, label: 'States worked in' },
 ];
 
+const logos: Record<string, string[]> = {
+  'boone-elections': ['boone'],
+  'nku-research': ['nku'],
+  'sca-intern': ['sca', 'fs'],
+  'uc-research': ['uc'],
+  'uf-gis-associate': ['uf'],
+  'uf-grad-research': ['uf'],
+  'usda-intern': ['ars'],
+};
+
 /* "Aug 2025 – Present" → the start / end halves for the date chip. */
 const span = (dates = '') => {
   const [from, to] = dates.split(/\s[–-]\s/);
@@ -57,9 +67,20 @@ const span = (dates = '') => {
             data-tip-title={d.title}
             data-tip={`${d.org ?? ''}${d.dates ? ` · ${d.dates}` : ''} — open the full entry`}
           >
-            <div class="mb-3 flex flex-wrap items-center gap-2">
-              <span class="chip chip-blue">{to ? `${from} → ${to}` : from}</span>
-              {current && <span class="chip chip-accent">Current</span>}
+            <div class="mb-5 flex items-start justify-between gap-4">
+              <div class="flex gap-3">
+                {(logos[entry.id] ?? []).map((logo) => (
+                  <span
+                    class="seal group-hover:bg-accent-ink h-14 w-14 transition-colors"
+                    style={`--seal:url(/media/icons/custom/${logo}.svg)`}
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-2">
+                <span class="chip chip-blue">{to ? `${from} → ${to}` : from}</span>
+                {current && <span class="chip chip-accent">Current</span>}
+              </div>
             </div>
             <h3 class="text-xl leading-snug transition-colors group-hover:text-accent-ink">
               {d.title}
