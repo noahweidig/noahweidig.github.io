@@ -1,5 +1,5 @@
 ---
-// TEMPORARY: iOS Safari status bar diagnosis for PR #630. Remove before merging.
+// TEMPORARY: iOS Safari status bar diagnosis for PR 630. Remove before merging.
 import Base from '../../layouts/Base.astro';
 
 const noVt = '@view-transition{navigation:none}#site-header{view-transition-name:none!important}';
@@ -41,7 +41,7 @@ const { css, bar } = variants[v]!;
       </a>
     </p>
     {Array.from({ length: 60 }, (_, i) => (
-      <p style={i % 2 ? 'background:#c2410c;color:#fff' : ''}>
+      <p style={i % 2 ? 'background:var(--c-ember);color:var(--c-bg)' : ''}>
         Test {v.toUpperCase()} line {i}
       </p>
     ))}
