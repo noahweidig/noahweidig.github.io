@@ -79,10 +79,13 @@ function scoreTerm(
 /* Typing a page's own address ("cv", "about") should find that page first, even
    when its heading says something else ("Hi, I'm Noah."). Above any title score. */
 const ADDRESS_SCORE = 200;
+/* The menu calls /tags/ "Topics". */
+const ADDRESS_ALIAS: Record<string, string> = { topics: 'tags' };
 
 function scoreDoc(query: string, doc: Doc): Hit | null {
   const hit = scoreText(query, doc);
-  if (pageKey(doc.u) !== `/${query.trim().toLowerCase()}/`) return hit;
+  const address = query.trim().toLowerCase();
+  if (pageKey(doc.u) !== `/${ADDRESS_ALIAS[address] ?? address}/`) return hit;
   return { doc, score: (hit?.score ?? 0) + ADDRESS_SCORE, spans: hit?.spans ?? [] };
 }
 
@@ -148,7 +151,7 @@ type FilterCounts = Record<string, Record<string, number>>;
 type Pagefind = {
   search: (
     q: string | null,
-    opts?: { filters?: Record<string, string[]> },
+    opts?: { filters?: Record<string, { any: string[] }> },
   ) => Promise<{ results: PagefindResult[]; filters: FilterCounts }>;
   filters: () => Promise<FilterCounts>;
   init?: () => Promise<void>;
@@ -549,7 +552,10 @@ export function initSearch() {
     const hit = cache.get(key);
     if (hit) return done(hit.all, hit.counts, hit.total);
 
-    const { results, filters: counts } = await pf.search(q, { filters });
+    // Pagefind requires every value in a plain list; `any` matches the title index.
+    const { results, filters: counts } = await pf.search(q, {
+      filters: Object.fromEntries(Object.entries(filters).map(([k, any]) => [k, { any }])),
+    });
     if (mine !== token) return;
     // First paint needs only a few fragments; the rest load behind it.
     const head = await Promise.all(results.slice(0, 8).map((r) => r.data()));
