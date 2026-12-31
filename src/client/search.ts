@@ -161,6 +161,15 @@ async function loadPagefind(): Promise<Pagefind | null> {
   }
 }
 
+/** One spelling per page, for matching Pagefind URLs to the title index.
+    Trailing slashes are trimmed by hand: a `/+$` regex backtracks on a long
+    run of them for no gain. */
+const pageKey = (href: string) => {
+  let end = href.length;
+  while (end > 0 && href[end - 1] === '/') end--;
+  return `${href.slice(0, end)}/`;
+};
+
 /** Section first, then tags: the coarse facet reads better at the top. */
 const FILTER_ORDER = ['section', 'tag'];
 const FILTER_LABEL: Record<string, string> = { section: 'Section', tag: 'Tags' };
@@ -271,14 +280,7 @@ export function initSearch() {
   };
 
   const renderResults = (items: PagefindData[], hits: Hit[], q: string) => {
-    /* Trailing slashes trimmed by hand: a `/+$` regex backtracks on a long
-       run of them for no gain. */
-    const key = (href: string) => {
-      let end = href.length;
-      while (end > 0 && href[end - 1] === '/') end--;
-      return `${href.slice(0, end)}/`;
-    };
-    const seen = new Set(items.map((d) => key(d.url)));
+    const seen = new Set(items.map((d) => pageKey(d.url)));
 
     /* One ranked list rather than two. Pagefind ranks on body text, which puts
        a page whose only tie to the query is a stray initial above the paper the
@@ -301,7 +303,7 @@ export function initSearch() {
 
     for (const h of hits) {
       const href = h.doc.u;
-      if (seen.has(key(href))) continue;
+      if (seen.has(pageKey(href))) continue;
       rows.push({
         href,
         title: markSpans(h.doc.t, h.spans),
@@ -520,7 +522,10 @@ export function initSearch() {
 
     const key = `${q}\u0000${JSON.stringify(filters)}`;
     const done = (all: PagefindData[], counts: FilterCounts, total: number) => {
-      const merged = all.length >= 12 ? [] : hits;
+      // Title hits Pagefind also returned are dropped here, so the count below
+      // matches the rows on screen.
+      const found = new Set(all.map((d) => pageKey(d.url)));
+      const merged = all.length >= 12 ? [] : hits.filter((h) => !found.has(pageKey(h.doc.u)));
       renderResults(all, merged, q);
       // Pagefind returns no facet counts for a text query; keep the chips from the index.
       renderFilters(Object.keys(counts).length ? counts : indexCounts(docs));
