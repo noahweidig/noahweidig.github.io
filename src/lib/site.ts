@@ -22,7 +22,7 @@ export const nav = [
   { text: 'Experience', href: '/experience/', tip: 'Roles, research posts and internships' },
   { text: 'Awards', href: '/awards/', tip: 'Fellowships, scholarships and honors' },
   { text: 'CV', href: '/cv/', tip: 'Full record, plus CV and résumé PDFs' },
-  { text: 'Contact', href: '/contact/', tip: 'Email, booking and the contact form' },
+  { text: 'Contact', href: '/contact/', tip: 'Booking and the contact form' },
 ] as const;
 
 export const navGroups = [
