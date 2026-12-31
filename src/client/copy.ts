@@ -18,6 +18,9 @@ export function initCopy() {
       const value = btn.dataset.copy ?? '';
       try {
         await navigator.clipboard.writeText(value);
+        // Still showing "Copied" from the last click: reading the labels now would
+        // save "Copied" as the text to go back to.
+        if (btn.dataset.state === 'copied') return;
         const label = btn.querySelector('[data-copy-label]');
         const prev = label?.textContent ?? '';
         const prevTip = btn.dataset.tip;

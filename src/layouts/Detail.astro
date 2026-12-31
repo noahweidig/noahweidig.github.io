@@ -25,6 +25,8 @@ interface Props {
   backHref: string;
   backLabel: string;
   chips?: string[];
+  /** Tags the site search can filter on, when the page shows no chips for them. */
+  searchTags?: string[];
   links?: { label: string; href: string; variant?: 'primary' | 'ghost'; external?: boolean }[];
   /** APA reference; turns the BibTeX link into a "Cite" menu. */
   apa?: string;
@@ -54,6 +56,7 @@ const {
   backHref,
   backLabel,
   chips = [],
+  searchTags = chips,
   links = [],
   apa,
   image,
@@ -107,7 +110,7 @@ const hasHeroPanel = heroPanel !== '';
   type={type}
   publishedTime={publishedTime}
   noindex={noindex}
-  filters={{ section, tags: chips }}
+  filters={{ section, tags: searchTags }}
   preloadImage={preloadImage}
 >
   <Fragment slot="head">
