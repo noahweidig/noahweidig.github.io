@@ -14,6 +14,10 @@ on:
   # pattern, which grants write credentials to a checkout of code the trigger
   # doesn't control.
   workflow_call:
+    inputs:
+      ref:
+        description: Commit to build; defaults to the triggering one.
+        type: string
   workflow_dispatch:
 
 # Least privilege at the workflow level: only the deploy job needs to write
@@ -44,6 +48,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
       - name: Install toolchain
         uses: ./.github/actions/build-site
         with:
@@ -57,9 +63,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      # No `ref:` — every event that reaches this workflow (push, PR,
-      # dispatch, and the sync's workflow_call) checks out its own ref.
+      # `ref` is empty except when bot.yml calls: a called workflow keeps the
+      # caller's SHA, which predates the refresh commit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Build site
         uses: ./.github/actions/build-site
