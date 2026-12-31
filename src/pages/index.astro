@@ -20,11 +20,13 @@ const allProjects = (await getCollection('projects')).sort(byDate);
 const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 6);
 const projects = featuredProjects.length ? featuredProjects : allProjects.slice(0, 6);
 
-const allPubs = (await getCollection('publications')).sort(byDate);
 /* `pub-listed` marks the one record Zotero's per-appearance export should
    surface, so a work presented four times is one row, not four. */
-const featuredPubs = allPubs
-  .filter((p) => p.data['pub-listed'] === 'yes' && p.data.categories.includes('Journal Article'))
+const listedPubs = (
+  await getCollection('publications', ({ data }) => data['pub-listed'] === 'yes')
+).sort(byDate);
+const featuredPubs = listedPubs
+  .filter((p) => p.data.categories.includes('Journal Article'))
   .slice(0, 4);
 
 const experience = (await getCollection('experience')).sort(byDate);
@@ -35,7 +37,7 @@ const featuredAwards = awards.filter((a) => a.data.image).slice(0, 6);
 
 const PLURALS: Record<string, string> = { 'Media Coverage': 'Media Coverage', Thesis: 'Thesis' };
 const pubCounts = Object.entries(
-  allPubs.reduce<Record<string, number>>((acc, p) => {
+  listedPubs.reduce<Record<string, number>>((acc, p) => {
     const c = p.data.categories[0] ?? 'Other';
     acc[c] = (acc[c] ?? 0) + 1;
     return acc;
@@ -44,7 +46,7 @@ const pubCounts = Object.entries(
 
 const stats = [
   {
-    value: `${allPubs.length}+`,
+    value: listedPubs.length,
     label: 'Papers & Talks',
     id: 'pop-pubs',
     icon: 'book',
@@ -113,7 +115,7 @@ const faqs = [
   },
   {
     q: 'How can I get in touch?',
-    a: "Email is the easiest — you'll find it on the contact page.",
+    a: 'The form on the contact page is the easiest. You can also book a call there.',
     link: { href: '/contact/', text: 'contact page' },
   },
 ];

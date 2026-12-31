@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 
 const facts = [
   ['eye-off', 'No analytics or tracking scripts'],
-  ['cookie', 'No cookies, nothing stored in your browser'],
+  ['cookie', 'No cookies; only your theme choice is saved'],
   ['mail', 'Contact form handled by Formspree'],
   ['type', 'Fonts self-hosted, no font CDN'],
 ];
@@ -32,7 +32,7 @@ const facts = [
   </HeroPanel>
   <div class="prose-nw">
     <p class="text-faint">
-      <em>Last updated: 28 July 2026</em>
+      <em>Last updated: 31 December 2026</em>
     </p>
 
     <p>
@@ -42,8 +42,15 @@ const facts = [
 
     <h2>Analytics</h2>
     <p>
-      The site runs no analytics or tracking scripts, sets no cookies, and stores nothing in your
-      browser between visits. I do not know who reads it or how often.
+      The site runs no analytics or tracking scripts, and sets no cookies. I do not know who reads
+      it or how often.
+    </p>
+
+    <h2>Theme setting</h2>
+    <p>
+      If you switch between the light and dark theme, your choice is saved in your browser so the
+      next page looks the same. It never leaves your device, and clearing your browser's site data
+      removes it.
     </p>
 
     <h2>Contact form</h2>
@@ -52,6 +59,20 @@ const facts = [
       <a href="https://formspree.io/legal/privacy-policy">Formspree</a>. Whatever you type into it —
       your name, email address, and message — is transmitted to Formspree and forwarded to my inbox.
       It is used to reply to you and nothing else: no mailing list, no sharing, no resale.
+    </p>
+
+    <h2>Newsletter</h2>
+    <p>
+      The newsletter form in the footer sends your email address to{' '}
+      <a href="https://substack.com/privacy">Substack</a>, which manages the subscription and sends
+      the emails. You can unsubscribe from any of them.
+    </p>
+
+    <h2>Altmetric badges</h2>
+    <p>
+      Some publications show a small attention-score badge. The image loads from{' '}
+      <a href="https://www.altmetric.com/privacy-policy/">Altmetric</a>, so its servers receive a
+      standard request from your browser, including your IP address.
     </p>
 
     <h2>Scheduling</h2>
@@ -71,7 +92,7 @@ const facts = [
     <p>
       If you are in the EU, UK, or another jurisdiction with data protection law and want to know
       what I hold about you, or want it deleted, use the <a href="/contact/">contact form</a>. In
-      practice the only thing that ever exists is a message you sent me yourself.
+      practice that is only a message you sent me or a newsletter subscription you signed up for.
     </p>
   </div>
 </Page>

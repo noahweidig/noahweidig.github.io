@@ -16,7 +16,7 @@ const journal = listed.filter((p) => p.data.categories.includes('Journal Article
 const other = listed.filter((p) => !p.data.categories.includes('Journal Article'));
 
 const categories = [...new Set(listed.flatMap((p) => p.data.categories))].sort();
-const firstAuthor = all.filter((p) =>
+const firstAuthor = listed.filter((p) =>
   /^\*\*Weidig/.test((p.data['pub-authors'] ?? '').trim()),
 ).length;
 const citations = all.reduce((n, p) => n + (p.data['pub-citations'] ?? 0), 0);

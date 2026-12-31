@@ -54,7 +54,7 @@ export const GET: APIRoute = async () => {
       .filter((item) => !['/cv/', '/tags/'].includes(item.href))
       .map((item) => [item.text, item.href, item.tip] as const),
     ['Curriculum Vitae', '/cv/', 'Education, experience, publications and awards'],
-    ['Contact', '/contact/', 'Email, booking and the contact form'],
+    ['Contact', '/contact/', 'Booking and the contact form'],
     ['Tags', '/tags/', 'Every tag used across the site'],
     ['Privacy', '/privacy/', 'What this site collects'],
   ] as const) {
