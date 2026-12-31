@@ -148,7 +148,7 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
 
   deploy:
-    needs: build
+    needs: [lint, build]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
