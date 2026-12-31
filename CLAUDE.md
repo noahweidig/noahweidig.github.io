@@ -88,20 +88,16 @@ repo's Quality Gate fails the PR check on that alone.
 
 ## Sandbox / environment notes
 
-`npm ci` in the Claude Code sandbox used for this repo has been extremely
-slow (minutes, sometimes killed) — the tree pulls in Puppeteer, Lighthouse,
-and other heavy devDependencies. If a full install is impractical:
+`npm ci --ignore-scripts` is quick (about 300 packages, seconds on a warm
+network): Puppeteer and pdf-lib live in `scripts/package.json`, and Lighthouse
+only runs in CI. A first `npm run build` takes a couple of minutes because Astro
+encodes every image; `node_modules/.astro/assets` caches them after that.
 
-- Prettier + `prettier-plugin-astro` can often be run from an `npx` cache
-  left over from a previous attempt: check
-  `find /root/.npm/_npx -iname prettier -type d` before trying to install
-  again.
-- Prefer letting CI do the real build/typecheck rather than blocking on a
-  local `npm ci` — push and watch the PR checks instead of forcing a local
-  `npm run build` to complete.
+- Run `npm run lint`, `npm test` and `npm run build:fast` locally before
+  pushing.
 - For a new Node script with no npm dependencies, `node --check <file>` is a
   fast local sanity check that doesn't need `node_modules` at all.
 - `.npmrc` sets `engine-strict` and `package.json` requires Node
   `>=22.23.4` (same as `.nvmrc`), so `npm ci` refuses to run on an older Node
-  such as the sandbox's 22.22. `npm test` is Node's built-in runner
+  (check `node -v` first). `npm test` is Node's built-in runner
   (`node --test`) and needs no install: test files import `./x.ts` directly.
