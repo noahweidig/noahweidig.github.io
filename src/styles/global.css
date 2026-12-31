@@ -1875,7 +1875,9 @@
 
 /* Print: the CV page has to survive Cmd-P. */
 @media print {
-  :root {
+  /* Matches the dark palette's selector: a bare :root is less specific and loses
+     to it. The light palette already reads on paper, so it is left alone. */
+  :root[data-theme='dark'] {
     --c-bg: #fff;
     --c-surface: #fff;
     --c-card: #fff;

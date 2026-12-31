@@ -17,6 +17,8 @@ export function initPopups() {
     };
     dialog.querySelector('[data-popup-close]')?.addEventListener('click', close);
     on(dialog, 'click', (ev) => {
+      // Enter or Space on a button inside also clicks, at 0,0. Not the backdrop.
+      if (ev.target !== dialog) return;
       const card = dialog.querySelector('[data-popup-card]') ?? dialog;
       const box = card.getBoundingClientRect();
       const { clientX: x, clientY: y } = ev as MouseEvent;

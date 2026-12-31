@@ -25,6 +25,8 @@ function setupShareRow(row: HTMLElement) {
   // Clicks land on the dialog itself only outside its padding box: that is the
   // backdrop, so the dialog closes.
   on(dialog, 'click', (ev) => {
+    // Enter or Space on a button inside also clicks, at 0,0. Not the backdrop.
+    if (ev.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
     const { clientX: x, clientY: y } = ev as MouseEvent;
     if (x < box.left || x > box.right || y < box.top || y > box.bottom) close();
