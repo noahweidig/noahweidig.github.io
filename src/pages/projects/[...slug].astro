@@ -60,7 +60,8 @@ const projectLd = {
 >
   {shot && (
     <Picture
-      formats={['avif', 'webp']}
+      formats={['avif']}
+      fallbackFormat="webp"
       pictureAttributes={{ class: 'contents' }}
       slot="hero-image"
       src={shot}

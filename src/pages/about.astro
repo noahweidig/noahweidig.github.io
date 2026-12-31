@@ -106,16 +106,16 @@ const beyondWork = [
       <aside class="lg:sticky lg:top-28 lg:self-start" data-reveal>
         <dl class="card divide-y divide-line">
           {glance.map((g, i) => (
-            <div class="flex gap-4 p-5">
-              <span
-                class={`grid h-9 w-9 shrink-0 place-items-center rounded-full tile-${tintAt(i)}`}
-              >
-                <Icon name={g.icon} size={16} />
-              </span>
-              <div class="min-w-0">
-                <dt class="text-xs font-medium text-faint">{g.label}</dt>
-                <dd class="mt-1 text-body-lg leading-snug">{g.value}</dd>
-              </div>
+            <div class="relative p-5 pl-18">
+              <dt class="text-xs font-medium text-faint">
+                <span
+                  class={`absolute top-5 left-5 grid h-9 w-9 place-items-center rounded-full tile-${tintAt(i)}`}
+                >
+                  <Icon name={g.icon} size={16} />
+                </span>
+                {g.label}
+              </dt>
+              <dd class="mt-1 text-body-lg leading-snug">{g.value}</dd>
             </div>
           ))}
         </dl>

@@ -129,7 +129,7 @@ const faqs = [
   </section>
 
   {stats.map((s) => (
-    <Popup id={s.id} eyebrow={s.label} icon={s.icon} title={s.cta}>
+    <Popup id={s.id} eyebrow={s.label} title={s.cta}>
       <p class="text-lg leading-relaxed">{s.body}</p>
       {s.items.length > 0 && (
         <ul class="divide-y divide-line border-y border-line text-ink">

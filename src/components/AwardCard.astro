@@ -23,7 +23,8 @@ const d = entry.data;
   >
     {d.image && (
       <Picture
-        formats={['avif', 'webp']}
+        formats={['avif']}
+        fallbackFormat="webp"
         pictureAttributes={{ class: 'contents' }}
         src={d.image}
         alt=""
