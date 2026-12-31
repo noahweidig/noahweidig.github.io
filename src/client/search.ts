@@ -76,7 +76,17 @@ function scoreTerm(
   return { score: Math.max(4, 46 - gaps * 1.4 - (spans[0]?.start ?? 0) * 0.3), spans };
 }
 
+/* Typing a page's own address ("cv", "about") should find that page first, even
+   when its heading says something else ("Hi, I'm Noah."). Above any title score. */
+const ADDRESS_SCORE = 200;
+
 function scoreDoc(query: string, doc: Doc): Hit | null {
+  const hit = scoreText(query, doc);
+  if (pageKey(doc.u) !== `/${query.trim().toLowerCase()}/`) return hit;
+  return { doc, score: (hit?.score ?? 0) + ADDRESS_SCORE, spans: hit?.spans ?? [] };
+}
+
+function scoreText(query: string, doc: Doc): Hit | null {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (!terms.length) return null;
   let total = 0;
