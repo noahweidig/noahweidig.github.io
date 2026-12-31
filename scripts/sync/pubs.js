@@ -57,9 +57,13 @@ function trimToSentence(text, budget = 240) {
     .replace(/\s+/g, ' ')
     .trim();
   if (!s || s.length <= budget) return s;
-  const head = s.slice(0, budget + 1);
   let end = -1;
-  for (const m of head.matchAll(/[.!?](?=["'’”)\]]{0,3}(?:\s|$))/g)) end = m.index + 1;
+  // A lowercase letter next means an abbreviation ("southeastern U.S. ecoregions"),
+  // not the end of a sentence.
+  for (const m of s.matchAll(/[.!?](?=["'’”)\]]{0,3}(?:\s(?![a-z])|$))/g)) {
+    if (m.index >= budget) break;
+    end = m.index + 1;
+  }
   // A single very short opening sentence would throw the blurb away, so only
   // accept a sentence cut that keeps a useful amount of text.
   if (end >= Math.min(80, budget)) return s.slice(0, end);

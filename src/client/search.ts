@@ -595,6 +595,9 @@ export function initSearch() {
     lockedY = null;
   };
   const open = () => {
+    // The image viewer makes the rest of the page inert, this dialog included:
+    // opened then, it would cover the page and take no input.
+    if (dialog.closest('[inert]')) return;
     lastFocused = document.activeElement as HTMLElement | null;
     if (!dialog.open) dialog.showModal();
     lockPage();
