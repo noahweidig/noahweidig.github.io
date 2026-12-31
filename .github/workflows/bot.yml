@@ -25,6 +25,7 @@ jobs:
       contents: write
     outputs:
       committed: ${{ steps.commit.outputs.committed }}
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -99,6 +100,7 @@ jobs:
           # Retry the push so a transient failure doesn't silently drop an update.
           for i in 1 2 3 4; do
             if git push; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
               echo "pushed"; exit 0
             fi
             echo "push failed, retrying in $((2**i))s"; sleep $((2**i))
@@ -119,3 +121,5 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/publish.yml
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}
