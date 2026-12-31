@@ -8,10 +8,9 @@ const url = (p) => `http://localhost/${p}`;
 // Performance and LCP carry headroom because they move with the shared runner.
 // LHCI's static server sends no compression, so CI scores sit below production.
 //
-// The homepage gets looser performance/LCP: its LCP element is the hero portrait
-// (above the copy on mobile), and the cost is render delay from the render-blocking
-// stylesheet and font preloads, not the 8 KB image. Inlining critical CSS would
-// earn the tighter numbers back.
+// The homepage gets looser performance/LCP: it draws the animated hero field, and
+// its score moves the most on a shared runner. Its LCP element is the hero intro
+// text; the CSS is already inlined, so there is no render-blocking stylesheet.
 const ASSERTIONS = {
   'categories:performance': ['error', { minScore: 0.8 }],
   'categories:accessibility': ['error', { minScore: 0.98 }],
