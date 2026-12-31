@@ -19,7 +19,6 @@ import { initHeadingAnchors } from './heading-anchors';
 import { initTooltips } from './tooltips';
 import { initLightbox } from './lightbox';
 import { initBackToTop } from './back-to-top';
-import { initToc } from './toc';
 import { initCarousels } from './carousels';
 import { initFaqAccordion } from './faq-accordion';
 import { initCopy } from './copy';
@@ -42,7 +41,6 @@ function boot() {
   initHeadingAnchors();
   initLightbox();
   initTooltips();
-  initToc();
   initShareRow();
   initPopups();
   initFaqAccordion();

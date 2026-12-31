@@ -20,7 +20,7 @@ in `.cjs` files.
   for simple content pages (privacy, contact).
 - `src/layouts/Detail.astro` — Base + the shared "single content item" shell
   used by publications/awards/education/experience/projects detail
-  pages: breadcrumbs, chips, prev/next, ToC, etc.
+  pages: breadcrumbs, chips, prev/next, etc.
 - `src/layouts/Print.astro` — standalone, no header/footer/scripts, used only
   by `scripts/generate/pdfs.mjs` (Puppeteer) to render the printable CV/résumé.
 
@@ -98,6 +98,7 @@ encodes every image; `node_modules/.astro/assets` caches them after that.
 - For a new Node script with no npm dependencies, `node --check <file>` is a
   fast local sanity check that doesn't need `node_modules` at all.
 - `.npmrc` sets `engine-strict` and `package.json` requires Node
-  `>=22.23.4` (same as `.nvmrc`), so `npm ci` refuses to run on an older Node
-  (check `node -v` first). `npm test` is Node's built-in runner
+  `>=22.23.4`, so `npm ci` refuses to run on an older Node (check `node -v`
+  first). `.nvmrc` pins the exact version CI builds with; Dependabot does not
+  update it. `npm test` is Node's built-in runner
   (`node --test`) and needs no install: test files import `./x.ts` directly.

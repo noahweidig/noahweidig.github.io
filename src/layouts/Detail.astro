@@ -6,9 +6,6 @@ import CiteMenu from '../components/CiteMenu.astro';
 import ShareRow from '../components/ShareRow.astro';
 import PageHero from '../components/PageHero.astro';
 import PrevNext from '../components/PrevNext.astro';
-import Toc from '../components/Toc.astro';
-import PostAside from '../components/PostAside.astro';
-import type { Heading } from '../components/Toc.astro';
 import type { Sibling } from '../components/PrevNext.astro';
 
 interface Props {
@@ -41,7 +38,6 @@ interface Props {
   section: string;
   prev?: Sibling | null;
   next?: Sibling | null;
-  headings?: Heading[];
   /** The page's LCP image, forwarded to Base so it preloads ahead of the fonts. */
   preloadImage?: { href: string; srcset?: string; sizes?: string };
 }
@@ -69,13 +65,8 @@ const {
   section,
   prev,
   next,
-  headings = [],
   preloadImage,
 } = Astro.props;
-
-/* The contents rail needs room beside the measure, so a page that has one
-   widens from the reading shell to the full one. */
-const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length > 1;
 
 /* Metric badges (Altmetric, Dimensions) sit in the header on the chip row — not in the body, where `.prose-nw img` would round, border and
    stretch the Altmetric image while leaving the Dimensions SVG alone.
@@ -193,42 +184,15 @@ const hasHeroPanel = heroPanel !== '';
       </Fragment>
     </PageHero>
 
-    {hasToc ? (
-      <div class="shell py-12 md:py-16">
-        <div
-          class="mx-auto grid max-w-none gap-x-10 lg:grid-cols-[1fr_min(46rem,100%)_1fr]"
-          data-article-grid
-        >
-          <div class="hidden lg:col-start-1 lg:row-start-1 lg:block" data-post-aside>
-            <PostAside title={title} />
-          </div>
-          <div class="min-w-0 lg:col-start-2">
-            <div class="prose-nw">
-              <slot />
-            </div>
-            <ShareRow title={title} />
-          </div>
-          <div class="lg:col-start-3 lg:row-start-1">
-            <Toc headings={headings} />
-          </div>
-        </div>
+    <div class="shell-body py-12 md:py-16">
+      <div class="prose-nw">
+        <slot />
       </div>
-    ) : (
-      <div class="shell-body py-12 md:py-16">
-        <div class="prose-nw">
-          <slot />
-        </div>
-        <ShareRow title={title} />
-      </div>
-    )}
+      <ShareRow title={title} />
+    </div>
 
     <slot name="after" />
 
-    <PrevNext
-      prev={prev}
-      next={next}
-      label={backLabel.replace(/^All /i, '')}
-      width={hasToc ? 'article' : 'body'}
-    />
+    <PrevNext prev={prev} next={next} label={backLabel.replace(/^All /i, '')} />
   </article>
 </Base>
