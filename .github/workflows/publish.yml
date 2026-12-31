@@ -151,7 +151,7 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -163,13 +163,8 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with:
-          # The action's default is 10 minutes, after which it gives up AND
-          # cancels the deployment it was polling. Pages holds a deployment in
-          # `deployment_in_progress` well past that whenever it is also syncing
-          # the custom domain or (re)issuing the domain's TLS certificate — the
-          # content is already served by then, so aborting throws away a
-          # deployment that had effectively succeeded. 25 minutes covers the
-          # domain-sync case; a deployment genuinely stuck still fails, just
-          # later. Kept under the job's 30-minute cap so the action reports the
-          # timeout itself instead of the runner killing the job.
+          # Giving up also cancels the deployment being polled, and Pages can
+          # sit in `deployment_in_progress` while it syncs the custom domain or
+          # reissues its TLS certificate. 10 minutes, kept under the job's
+          # 15-minute cap so the action reports the timeout itself.
           timeout: 600000
