@@ -10,9 +10,17 @@ interface Props {
   index?: number;
   cta?: boolean;
   reveal?: boolean;
+  /** Rendered image width; the default fits the homepage carousel. */
+  sizes?: string;
   class?: string;
 }
-const { entry, index = 0, reveal = true, class: cls } = Astro.props;
+const {
+  entry,
+  index = 0,
+  reveal = true,
+  sizes = '(min-width: 768px) 608px, 92vw',
+  class: cls,
+} = Astro.props;
 const { title, categories } = entry.data;
 const slug = entry.id;
 const shot = shotFor(slug);
@@ -38,7 +46,7 @@ const shot = shotFor(slug);
         src={shot}
         alt=""
         widths={[600, 1000, 1200]}
-        sizes="(min-width: 768px) 608px, 92vw"
+        sizes={sizes}
         loading={index === 0 ? 'eager' : 'lazy'}
         class="h-full w-full object-cover object-top"
       />
