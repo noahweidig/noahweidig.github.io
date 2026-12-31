@@ -66,7 +66,7 @@ Built with [Astro 7](https://astro.build), TypeScript and [Tailwind CSS 4](https
 
 | Path                    | Holds                                                                         |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| `src/content/`          | the site's content, one Markdown file per entry, in six collections           |
+| `src/content/`          | the site's content, one Markdown file per entry, in five collections          |
 | `src/content.config.ts` | the Zod schema each collection is validated against at build time             |
 | `src/pages/`            | routes — file-based, with `[...slug].astro` generating every detail page      |
 | `src/layouts/`          | `Base` (head, chrome), `Page` (section index), `Detail` (article)             |

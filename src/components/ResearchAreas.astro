@@ -126,7 +126,8 @@ const areas = [
       </div>
       <figure class="overflow-hidden rounded-md border border-line bg-surface">
         <Picture
-          formats={['avif', 'webp']}
+          formats={['avif']}
+          fallbackFormat="webp"
           pictureAttributes={{ class: 'contents' }}
           src={a.image}
           alt={a.alt}

@@ -68,7 +68,7 @@ const span = (dates = '') => {
             data-tip-title={d.title}
             data-tip={`${d.org ?? ''}${d.dates ? ` · ${d.dates}` : ''} — open the full entry`}
           >
-            <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="mb-5 flex items-start justify-between gap-4 max-[374px]:flex-wrap">
               <div class="flex gap-3">
                 {(logos[entry.id] ?? []).map((logo) => (
                   <span

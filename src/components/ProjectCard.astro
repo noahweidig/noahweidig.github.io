@@ -32,7 +32,8 @@ const shot = shotFor(slug);
   >
     {shot ? (
       <Picture
-        formats={['avif', 'webp']}
+        formats={['avif']}
+        fallbackFormat="webp"
         pictureAttributes={{ class: 'contents' }}
         src={shot}
         alt=""

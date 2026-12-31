@@ -21,7 +21,6 @@ type Span = { start: number; end: number; exact: boolean };
 type Hit = { doc: Doc; score: number; spans: Span[] };
 
 let fuzzyIndex: Doc[] | null = null;
-let fuzzyFailed = false;
 let indexPromise: Promise<Doc[]> | null = null;
 
 function loadIndex(): Promise<Doc[]> {
@@ -36,7 +35,6 @@ function loadIndex(): Promise<Doc[]> {
       }
       fuzzyIndex = docs;
     } catch {
-      fuzzyFailed = true;
       fuzzyIndex = [];
     }
     return fuzzyIndex;

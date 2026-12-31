@@ -44,6 +44,7 @@ module.exports = {
       staticDistDir: path.resolve(__dirname, 'dist'),
       url: [
         url('index.html'),
+        url('about/index.html'),
         url('cv/index.html'),
         url('projects/index.html'),
         url('publications/index.html'),

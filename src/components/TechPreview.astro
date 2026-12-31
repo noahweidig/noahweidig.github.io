@@ -25,9 +25,9 @@ const tints: Record<string, string> = {
       aria-label="Search tools"
       autocomplete="off"
     />
-    <output class="font-mono text-xs text-dim">
+    <span role="status" class="font-mono text-xs text-dim">
       {total} / {total}
-    </output>
+    </span>
   </label>
 
   <div class="mt-4 grid gap-3 lg:grid-cols-6">
@@ -63,7 +63,7 @@ const tints: Record<string, string> = {
   const root = document.querySelector<HTMLElement>('[data-tech]');
   const search = root?.querySelector<HTMLElement>('[data-tech-search]');
   const input = search?.querySelector('input');
-  const output = search?.querySelector('output');
+  const output = search?.querySelector('[role=status]');
   if (root && search && input && output) {
     const tools = root.querySelectorAll<HTMLElement>('[data-tool]');
     search.hidden = false;

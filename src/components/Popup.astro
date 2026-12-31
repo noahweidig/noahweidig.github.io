@@ -3,10 +3,9 @@ import Icon from './Icon.astro';
 interface Props {
   id: string;
   eyebrow: string;
-  icon?: string;
   title: string;
 }
-const { id, eyebrow, icon, title } = Astro.props;
+const { id, eyebrow, title } = Astro.props;
 ---
 
 <dialog class="popup" id={id} aria-labelledby={`${id}-title`} data-popup>
