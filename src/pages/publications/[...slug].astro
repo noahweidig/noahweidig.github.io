@@ -2,14 +2,12 @@
 import { getCollection, render } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Detail from '../../layouts/Detail.astro';
-import Icon from '../../components/Icon.astro';
 import HeroFacts from '../../components/HeroFacts.astro';
 import { IMAGE_WIDTHS, pubShotFor } from '../../lib/images';
 import {
   byDate,
   firstSentence,
   fullDate,
-  inlineMarkup,
   siblingLink,
   splitAuthors,
   truncateTitle,
@@ -193,24 +191,6 @@ const pubLd = {
     {pdfUrl && <meta name="citation_pdf_url" content={pdfUrl} />}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(pubLd)}></script>
   </Fragment>
-  {d.citation && (
-    <div class="group/cite relative mb-8 rounded-sm bg-matte py-3 pr-12 pl-4 text-sm leading-relaxed text-ink">
-      <p>
-        <Fragment set:html={inlineMarkup(d.citation)} />
-      </p>
-      <button
-        type="button"
-        class="group/copy absolute top-2 right-2 grid h-7 w-7 place-items-center rounded-xs bg-matte-hover text-ink opacity-0 transition-[opacity,background-color,color] group-hover/cite:opacity-100 hover:bg-[color-mix(in_oklab,var(--c-ink)_28%,var(--c-surface))] focus-visible:opacity-100 data-[state=copied]:bg-[color-mix(in_oklab,var(--c-accent)_16%,var(--c-surface))] data-[state=copied]:text-accent-ink data-[state=copied]:opacity-100 [@media(hover:none)]:opacity-100"
-        data-copy={d.citation.replace(/\*{1,2}([^*]+)\*{1,2}/g, '$1')}
-      >
-        <Icon name="copy" size={15} class="group-data-[state=copied]/copy:hidden" />
-        <Icon name="check" size={15} class="hidden group-data-[state=copied]/copy:block" />
-        <span class="sr-only-nw" data-copy-label>
-          Copy citation
-        </span>
-      </button>
-    </div>
-  )}
   <Content />
 
   <Fragment slot="badges">
