@@ -13,7 +13,6 @@ export function initHeadingAnchors() {
       a.className = 'heading-anchor';
       a.href = `#${h.id}`;
       a.dataset.tip = 'Permanent link';
-      a.setAttribute('role', 'button');
       a.setAttribute('aria-label', 'Permanent link');
       a.textContent = '¶';
 
