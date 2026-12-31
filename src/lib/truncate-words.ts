@@ -26,5 +26,5 @@ export function initTruncateWords() {
   if (started) return;
   started = true;
   window.addEventListener('resize', fitAll);
-  document.fonts?.ready.then(fitAll);
+  void document.fonts?.ready.then(fitAll);
 }
