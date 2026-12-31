@@ -1665,6 +1665,13 @@
   .lightbox[data-show] {
     opacity: 1;
   }
+  /* Over a white page the 40% scrim is mid-gray, too pale for light text. */
+  :root[data-theme='light'] .lightbox {
+    background: rgb(0 0 0 / 0.65);
+  }
+  :root[data-theme='light'] .lightbox :is(.lightbox-bar, .lightbox-caption) {
+    color: rgb(233 236 242);
+  }
   /* The image is absolutely positioned inside the stage, not centred as a
      grid item: a percentage max-height on an in-flow replaced element does
      not resolve against a grid area in every engine, and where it fails a
