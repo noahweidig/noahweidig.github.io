@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
+import sharp from 'sharp';
 import { readFrontmatter } from '../lib/frontmatter.mjs';
 import { paletteFor } from '../lib/frame.mjs';
 
@@ -86,6 +87,12 @@ async function frame(browser, slug, shot, mime = 'image/png') {
   }
 }
 
+/** True when a screenshot is one flat color: the page loaded but never drew. */
+async function isBlank(shot) {
+  const { channels } = await sharp(shot).stats();
+  return channels.every((c) => c.stdev < 1);
+}
+
 /** First http(s) `href` in the entry's `links` list. */
 function shotUrl(raw) {
   const links = readFrontmatter(raw).links ?? [];
@@ -113,6 +120,8 @@ async function shoot(browser, slug, url) {
     await new Promise((r) => setTimeout(r, SETTLE[slug] ?? SETTLE.default));
 
     const raw = await page.screenshot({ type: 'png', captureBeyondViewport: false });
+    // Thrown, so the caller warns and the committed image stays.
+    if (await isBlank(raw)) throw new Error('the page rendered blank');
     fs.writeFileSync(path.join(assetsDir, `${slug}.webp`), await frame(browser, slug, raw));
   } finally {
     await page.close();
