@@ -1,7 +1,18 @@
-/* ----------------------------------------------------------- copy bibtex -- */
+/* ------------------------------------------------------ copy, cite menu -- */
 import { on } from './dom';
 
 export function initCopy() {
+  // A <details> menu stays open on its own; close it on outside click or Escape.
+  document.querySelectorAll<HTMLDetailsElement>('[data-cite-menu]').forEach((menu) => {
+    on(document, 'click', (ev) => {
+      if (!menu.contains(ev.target as Node)) menu.open = false;
+    });
+    on(document, 'keydown', (ev) => {
+      if ((ev as KeyboardEvent).key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  });
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     on(btn, 'click', async () => {
       const value = btn.dataset.copy ?? '';

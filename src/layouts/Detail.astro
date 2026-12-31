@@ -2,6 +2,7 @@
 import { tagHref, tagIcon } from '../lib/tags';
 import Base from './Base.astro';
 import Icon from '../components/Icon.astro';
+import CiteMenu from '../components/CiteMenu.astro';
 import ShareRow from '../components/ShareRow.astro';
 import PageHero from '../components/PageHero.astro';
 import PrevNext from '../components/PrevNext.astro';
@@ -25,6 +26,8 @@ interface Props {
   backLabel: string;
   chips?: string[];
   links?: { label: string; href: string; variant?: 'primary' | 'ghost'; external?: boolean }[];
+  /** APA reference; turns the BibTeX link into a "Cite" menu. */
+  apa?: string;
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
@@ -52,6 +55,7 @@ const {
   backLabel,
   chips = [],
   links = [],
+  apa,
   image,
   imageWidth,
   imageHeight,
@@ -152,24 +156,27 @@ const hasHeroPanel = heroPanel !== '';
       )}
 
       <Fragment slot="actions">
-        {links.map((l) => (
-          <a
-            class:list={[
-              'btn',
-              'max-w-full whitespace-normal text-center',
-              l.variant === 'primary' ? 'btn-primary' : 'btn-ghost',
-            ]}
-            href={l.href}
-            target={l.external ? '_blank' : undefined}
-            rel={l.external ? 'noopener' : undefined}
-          >
-            {l.label === 'GitHub' && <Icon name="github" size={14} />}
-            {l.label}
-            {l.label === 'BibTeX' && <Icon name="download" size={14} />}
-            {l.external && l.label !== 'GitHub' && <Icon name="external" size={14} />}
-            {l.external && <span class="sr-only-nw"> (opens in a new tab)</span>}
-          </a>
-        ))}
+        {links.map((l) =>
+          l.label === 'BibTeX' && apa ? (
+            <CiteMenu bibtex={l.href} apa={apa} />
+          ) : (
+            <a
+              class:list={[
+                'btn',
+                'max-w-full whitespace-normal text-center',
+                l.variant === 'primary' ? 'btn-primary' : 'btn-ghost',
+              ]}
+              href={l.href}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noopener' : undefined}
+            >
+              {l.label === 'GitHub' && <Icon name="github" size={14} />}
+              {l.label}
+              {l.external && l.label !== 'GitHub' && <Icon name="external" size={14} />}
+              {l.external && <span class="sr-only-nw"> (opens in a new tab)</span>}
+            </a>
+          ),
+        )}
       </Fragment>
 
       <Fragment slot="aside">
