@@ -15,6 +15,7 @@ import {
   truncateTitle,
 } from '../../lib/format';
 import { site } from '../../lib/site';
+import { formatApa } from '../../lib/cite';
 import { citationStatsFor } from '../../lib/citation-stats';
 import pubImages from '../../data/publication-images.json';
 
@@ -71,6 +72,17 @@ const metaDescription = truncateTitle(
   `${kind}, ${year}${d['pub-venue'] ? `, ${d['pub-venue']}` : ''}. ${firstSentence(d.description, 155)}`,
   150,
 );
+
+const apa = formatApa({
+  authors: d['pub-authors'],
+  date: d.date,
+  title: d.title,
+  kind,
+  venue: d['pub-venue'],
+  details: d['pub-details'],
+  doi: d['pub-doi'],
+  url: d['pub-url'],
+});
 
 type Fact = { icon: string; text: string | number };
 const facts: Fact[] = [
@@ -142,6 +154,7 @@ const pubLd = {
   backLabel="All publications"
   chips={d.categories}
   links={d.links}
+  apa={apa}
   publishedTime={d.date}
   noindex={Boolean(d['pub-appearance-of'])}
 >

@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  bibtex: string;
+  apa: string;
+}
+const { bibtex, apa } = Astro.props;
+const item =
+  'flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-left text-sm font-medium whitespace-nowrap text-ink hover:bg-matte';
+---
+
+<details class="sm:relative" data-cite-menu>
+  <summary class="btn btn-ghost list-none [&::-webkit-details-marker]:hidden">
+    Cite
+    <Icon name="chevron" size={14} />
+  </summary>
+  <div class="card absolute inset-x-5 z-20 mt-2 grid p-1.5 sm:right-auto sm:left-0 sm:min-w-52">
+    <button type="button" class={item} data-copy={apa}>
+      <Icon name="copy" size={15} />
+      <span data-copy-label aria-live="polite">
+        Copy APA citation
+      </span>
+    </button>
+    <a class={item} href={bibtex} download>
+      <Icon name="download" size={15} />
+      Download BibTeX
+    </a>
+  </div>
+</details>
