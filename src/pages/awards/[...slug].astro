@@ -62,6 +62,12 @@ const awardLd = {
   imageHeight={ogImageHeight}
   publishedTime={d.date}
 >
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(awardLd)}
+  ></script>
   {d.image && (
     <Picture
       formats={['avif']}
@@ -77,5 +83,3 @@ const awardLd = {
   )}
   <Content />
 </Detail>
-
-<script type="application/ld+json" is:inline set:html={JSON.stringify(awardLd)}></script>

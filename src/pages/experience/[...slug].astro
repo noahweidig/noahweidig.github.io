@@ -74,8 +74,12 @@ const experienceLd = {
   }
   publishedTime={d.date}
 >
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(experienceLd)}
+  ></script>
   <HeroFacts slot="hero-panel" facts={facts} />
   <Content />
 </Detail>
-
-<script type="application/ld+json" is:inline set:html={JSON.stringify(experienceLd)}></script>

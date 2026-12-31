@@ -68,6 +68,12 @@ const educationLd = {
   ]}
   publishedTime={d.date}
 >
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(educationLd)}
+  ></script>
   {d.image && (
     <Picture
       formats={['avif']}
@@ -84,5 +90,3 @@ const educationLd = {
   <Content />
   {d['image-credit'] && <p class="mt-8 text-xs text-faint">{d['image-credit']}</p>}
 </Detail>
-
-<script type="application/ld+json" is:inline set:html={JSON.stringify(educationLd)}></script>
