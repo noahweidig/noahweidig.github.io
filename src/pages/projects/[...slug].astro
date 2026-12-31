@@ -58,6 +58,12 @@ const projectLd = {
   links={d.links}
   publishedTime={d.date}
 >
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify(projectLd)}
+  ></script>
   {shot && (
     <Picture
       formats={['avif']}
@@ -73,5 +79,3 @@ const projectLd = {
   )}
   <Content />
 </Detail>
-
-<script type="application/ld+json" is:inline set:html={JSON.stringify(projectLd)}></script>

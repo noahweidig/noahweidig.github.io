@@ -86,6 +86,15 @@ const facts: Fact[] = [
     : []),
 ];
 
+// Highwire names the venue by what it is. Kinds with no matching tag (webinars,
+// media coverage) get none, rather than being recorded as journal articles.
+const venueTags: Record<string, string> = {
+  'Journal Article': 'citation_journal_title',
+  Presentation: 'citation_conference_title',
+  Thesis: 'citation_dissertation_institution',
+};
+const venueTag = venueTags[kind];
+
 const pubLd = {
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
@@ -158,9 +167,10 @@ const pubLd = {
       <meta name="citation_author" content={name} />
     ))}
     <meta name="citation_publication_date" content={d.date.toISOString().slice(0, 10)} />
-    {d['pub-venue'] && <meta name="citation_journal_title" content={d['pub-venue']} />}
+    {venueTag && d['pub-venue'] && <meta name={venueTag} content={d['pub-venue']} />}
     {d['pub-doi'] && <meta name="citation_doi" content={d['pub-doi']} />}
     {pdfUrl && <meta name="citation_pdf_url" content={pdfUrl} />}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(pubLd)}></script>
   </Fragment>
   {d.citation && (
     <div class="group/cite relative mb-8 rounded-sm bg-matte py-3 pr-12 pl-4 text-sm leading-relaxed text-ink">
@@ -233,5 +243,3 @@ const pubLd = {
     )}
   </Fragment>
 </Detail>
-
-<script type="application/ld+json" is:inline set:html={JSON.stringify(pubLd)}></script>

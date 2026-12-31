@@ -1,8 +1,12 @@
 version: 2
 
 updates:
+  # "/" covers .github/workflows only; the local composite actions pin their
+  # own versions and have to be listed.
   - package-ecosystem: github-actions
-    directory: "/"
+    directories:
+      - "/"
+      - "/.github/actions/*"
     schedule:
       interval: weekly
 
