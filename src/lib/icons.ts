@@ -245,7 +245,6 @@ export const icons: Record<string, { viewBox: string; body: string; stroke?: boo
     body: '<path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/>',
     stroke: true,
   },
-  tocLines: { viewBox: '0 0 24 24', body: '<path d="M21 5H3m12 7H3m14 7H3"/>', stroke: true },
   hash: {
     viewBox: '0 0 24 24',
     body: '<path d="M4 9h16M4 15h16M10 3 8 21m8-18-2 18"/>',

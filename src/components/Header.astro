@@ -399,6 +399,12 @@ const isActive = (href: string) => {
   .mobile-group-body > ul {
     min-height: 0;
     overflow: hidden;
+    transition: visibility 0s;
+  }
+  /* Hidden once collapsed, not just clipped, so Tab skips the links. */
+  .mobile-group-body[data-closed] > ul {
+    visibility: hidden;
+    transition-delay: var(--dur-fast);
   }
   .mobile-row {
     display: flex;
@@ -428,6 +434,7 @@ const isActive = (href: string) => {
   }
   @media (prefers-reduced-motion: reduce) {
     .mobile-group-body,
+    .mobile-group-body > ul,
     .mobile-group-head :global(svg) {
       animation: none !important;
       transition: none !important;

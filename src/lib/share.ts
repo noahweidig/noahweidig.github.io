@@ -4,7 +4,7 @@ export interface ShareTarget {
   href: string;
 }
 
-/** Builds the per-platform share URLs used by both ShareRow and PostAside. */
+/** Builds the per-platform share URLs used by ShareRow. */
 export function buildShareTargets(title: string, url: string): ShareTarget[] {
   const t = encodeURIComponent(title);
   const u = encodeURIComponent(url);

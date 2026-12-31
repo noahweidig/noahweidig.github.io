@@ -293,8 +293,8 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     /* clip, not hidden: overflow-x: hidden turns body into a scroll
-       container and breaks position: sticky for descendants (e.g. the
-       article TOC) in Chrome/Firefox. clip avoids that. */
+       container and breaks position: sticky for descendants in
+       Chrome/Firefox. clip avoids that. */
     overflow-x: clip;
   }
 
@@ -1319,18 +1319,6 @@
     color: var(--c-ink);
   }
 
-  /* Outlined circle: share and copy icons beside a post. */
-  .icon-tile.icon-outline {
-    border: 1px solid var(--c-line-strong);
-    border-radius: 9999px;
-    background: transparent;
-  }
-  .icon-tile.icon-outline:hover {
-    border-color: var(--c-accent-ink);
-    background: transparent;
-    color: var(--c-accent-ink);
-  }
-
   /* Same hit area and hover lift, with no circle around the glyph. */
   .icon-tile.icon-bare,
   .icon-tile.icon-bare:hover {
@@ -1546,12 +1534,6 @@
     background: var(--c-accent);
     border-color: var(--c-accent);
     color: var(--c-accent-contrast);
-  }
-  /* Pages with a ToC: the button takes this exact corner on mobile. */
-  @media (max-width: 63.99rem) {
-    body:has([data-toc-fab]) .back-to-top {
-      display: none;
-    }
   }
 
   /* --- tooltips ---
