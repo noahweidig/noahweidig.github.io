@@ -95,9 +95,17 @@ const venueTags: Record<string, string> = {
 };
 const venueTag = venueTags[kind];
 
+// Schema.org type by kind; anything without a closer match is a CreativeWork.
+const schemaTypes: Record<string, string> = {
+  'Journal Article': 'ScholarlyArticle',
+  Preprint: 'ScholarlyArticle',
+  Thesis: 'Thesis',
+  'Media Coverage': 'Article',
+};
+
 const pubLd = {
   '@context': 'https://schema.org',
-  '@type': 'ScholarlyArticle',
+  '@type': schemaTypes[kind] ?? 'CreativeWork',
   headline: d.title,
   description: d.description,
   datePublished: d.date.toISOString(),
@@ -161,7 +169,7 @@ const pubLd = {
   )}
   <Fragment slot="head">
     {/* Highwire Press tags: Google Scholar and reference managers (Zotero,
-        Mendeley) read these, not the ScholarlyArticle JSON-LD below. */}
+        Mendeley) read these, not the JSON-LD below. */}
     <meta name="citation_title" content={d.title} />
     {authors.map((name) => (
       <meta name="citation_author" content={name} />

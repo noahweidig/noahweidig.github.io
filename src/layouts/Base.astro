@@ -18,6 +18,8 @@ interface Props {
   imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  /** Whether the site search indexes this page. */
+  searchable?: boolean;
   bodyClass?: string;
   publishedTime?: Date;
   /** Values Pagefind indexes as facets, so search can filter on them. */
@@ -35,6 +37,7 @@ const {
   imageAlt = `${site.name} — ${site.role}`,
   type = 'website',
   noindex = false,
+  searchable = true,
   bodyClass = '',
   publishedTime,
   filters = {},
@@ -210,7 +213,7 @@ const ogType = ogExt === 'jpg' || ogExt === 'jpeg' ? 'image/jpeg' : `image/${ogE
       Skip to content
     </a>
     <Header />
-    <main id="main" data-pagefind-body>
+    <main id="main" data-pagefind-body={searchable ? '' : undefined}>
       {/* Empty elements carrying an explicit value: Pagefind reads the facet
           off the attribute, so nothing lands in the indexed text. */}
       {filters.section && (

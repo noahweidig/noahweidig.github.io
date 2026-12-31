@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { navGroups } from '../lib/site';
 
 /**
  * A small title-level index that backs fuzzy matching in the search dialog.
@@ -47,6 +48,11 @@ export const GET: APIRoute = async () => {
 
   for (const [t, u, d] of [
     ['Home', '/', 'Portfolio home: research, tools and writing'],
+    // Section pages, minus the CV and Tags, which have their own wording here.
+    ...navGroups
+      .flatMap((group) => [...group.items])
+      .filter((item) => !['/cv/', '/tags/'].includes(item.href))
+      .map((item) => [item.text, item.href, item.tip] as const),
     ['Curriculum Vitae', '/cv/', 'Education, experience, publications and awards'],
     ['Contact', '/contact/', 'Email, booking and the contact form'],
     ['Tags', '/tags/', 'Every tag used across the site'],

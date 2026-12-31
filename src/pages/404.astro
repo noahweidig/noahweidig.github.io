@@ -16,7 +16,12 @@ const blurbs: Record<string, string> = {
 const destinations = nav.filter((n) => ['Projects', 'Publications', 'About'].includes(n.text));
 ---
 
-<Base title="Page Not Found" description="That page doesn't exist or has moved." noindex>
+<Base
+  title="Page Not Found"
+  description="That page doesn't exist or has moved."
+  noindex
+  searchable={false}
+>
   <section class="under-nav relative isolate overflow-hidden">
     <FieldBackdrop />
     <div class="shell relative py-20 text-center md:py-28">
