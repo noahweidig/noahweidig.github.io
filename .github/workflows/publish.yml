@@ -14,6 +14,11 @@ on:
   # pattern, which grants write credentials to a checkout of code the trigger
   # doesn't control.
   workflow_call:
+    inputs:
+      ref:
+        description: Commit to lint, build and deploy. Defaults to the commit that triggered the run.
+        type: string
+        required: false
   workflow_dispatch:
 
 # Least privilege at the workflow level: only the deploy job needs to write
@@ -44,6 +49,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
       - name: Install toolchain
         uses: ./.github/actions/build-site
         with:
@@ -57,9 +64,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      # No `ref:` — every event that reaches this workflow (push, PR,
-      # dispatch, and the sync's workflow_call) checks out its own ref.
+      # `inputs.ref` is empty except when bot.yml calls this workflow. Without
+      # it a called run checks out the commit the bot started from, not the one
+      # it just pushed, and deploys the site as it was before the refresh.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Build site
         uses: ./.github/actions/build-site
@@ -140,7 +150,7 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
 
   deploy:
-    needs: build
+    needs: [lint, build]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 2

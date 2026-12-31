@@ -25,6 +25,7 @@ jobs:
       contents: write
     outputs:
       committed: ${{ steps.commit.outputs.committed }}
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -79,6 +80,11 @@ jobs:
 
       - name: Commit changes
         id: commit
+        env:
+          # Lets the push through the `main` ruleset, where deploy keys are on
+          # the bypass list. Only this step sees it. Without the secret the
+          # push falls back to GITHUB_TOKEN.
+          DEPLOY_KEY: ${{ secrets.BOT_DEPLOY_KEY }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -95,10 +101,22 @@ jobs:
             exit 0
           fi
           echo "committed=true" >> "$GITHUB_OUTPUT"
-          git commit -m "Weekly refresh: publications, citation stats, images, PDFs"
+          # A deploy-key push fires `push` workflows, unlike GITHUB_TOKEN; the
+          # deploy job below already publishes this commit, so skip those.
+          git commit -m "Weekly refresh: publications, citation stats, images, PDFs [skip ci]"
+          if [ -n "$DEPLOY_KEY" ]; then
+            key="$RUNNER_TEMP/deploy_key"
+            hosts="$RUNNER_TEMP/known_hosts"
+            trap 'rm -f "$key"' EXIT
+            (umask 077 && printf '%s\n' "$DEPLOY_KEY" > "$key")
+            echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$hosts"
+            export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$hosts"
+            git remote set-url --push origin "ssh://git@github.com/$GITHUB_REPOSITORY.git"
+          fi
           # Retry the push so a transient failure doesn't silently drop an update.
           for i in 1 2 3 4; do
             if git push; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
               echo "pushed"; exit 0
             fi
             echo "push failed, retrying in $((2**i))s"; sleep $((2**i))
@@ -106,11 +124,11 @@ jobs:
           done
           echo "::error::git push failed after retries"; exit 1
 
-  # The push above is made with GITHUB_TOKEN, which cannot fire `push`
-  # workflows, so the deploy is called from here instead of being left to a
-  # trigger. A sync that never deploys looks exactly like a sync with nothing
-  # to publish (#247). As a called workflow it cannot fail silently: if the
-  # render or the deploy fails, this run fails.
+  # The push above fires no `push` workflows (GITHUB_TOKEN cannot, and the
+  # commit says [skip ci]), so the deploy is called from here instead of being
+  # left to a trigger. A sync that never deploys looks exactly like a sync with
+  # nothing to publish (#247). As a called workflow it cannot fail silently: if
+  # the render or the deploy fails, this run fails.
   deploy:
     needs: refresh
     if: needs.refresh.outputs.committed == 'true'
@@ -119,3 +137,5 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/publish.yml
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}

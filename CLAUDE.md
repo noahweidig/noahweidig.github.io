@@ -59,8 +59,9 @@ and the jobs in `publish.yml`). Each Monday it runs the generators in order
 (`scripts/sync/*`, then `scripts/generate/{project,publication}-shots`, a
 build, then `scripts/generate/pdfs`), commits once with `contents: write` on
 that job only, and a `deploy` job gated on `needs.refresh.outputs.committed ==
-'true'` calls `./.github/workflows/publish.yml` via `workflow_call` (a push
-with `GITHUB_TOKEN` cannot trigger another workflow). To add a generator, add
+'true'` calls `./.github/workflows/publish.yml` via `workflow_call`, passing the
+new commit as `ref` (the push itself triggers nothing: it is made with
+`GITHUB_TOKEN`, or with the `BOT_DEPLOY_KEY` secret and a `[skip ci]` message). To add a generator, add
 its step before the commit and its output paths to the `git add` list. Any
 failing step fails the run before anything is committed.
 
