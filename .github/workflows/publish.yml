@@ -15,9 +15,10 @@ on:
   # doesn't control.
   workflow_call:
     inputs:
-      ref:
-        description: Commit to build; defaults to the triggering one.
-        type: string
+      branch-tip:
+        description: Build the branch's newest commit instead of the triggering one.
+        type: boolean
+        default: false
   workflow_dispatch:
 
 # Least privilege at the workflow level: only the deploy job needs to write
@@ -49,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.branch-tip && github.ref || '' }}
       - name: Install toolchain
         uses: ./.github/actions/build-site
         with:
@@ -64,10 +65,11 @@ jobs:
       contents: read
     steps:
       # `ref` is empty except when bot.yml calls: a called workflow keeps the
-      # caller's SHA, which predates the refresh commit.
+      # caller's SHA, which predates the refresh commit, so it builds the branch
+      # tip. A boolean, not a ref passed in, so no caller can choose the code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.branch-tip && github.ref || '' }}
 
       - name: Build site
         uses: ./.github/actions/build-site
