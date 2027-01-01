@@ -1,6 +1,7 @@
 ---
 title: "Southeastern myotis (myotis austroriparius) use of stormwater sewer systems"
 date: "2025-04-01"
+date-precision: month
 description: "As urbanization continues, animals are increasingly compelled to navigate human-altered environments. Here we investigate wildlife use of stormwater sewer systems (SSS), a widespread, subterranean environment resulting from urbanization."
 categories: ["Presentation"]
 pub-authors: "Ivory II, A. A., Brock, K. M., Johnson, S. A., **Weidig, N. C.**, Hallett, M. T., Acevedo, M. A. & Scheffers, B. R."

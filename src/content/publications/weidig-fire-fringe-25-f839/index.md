@@ -1,6 +1,7 @@
 ---
 title: "Fire at the fringe: drivers of large wildfires in and near the wildland-urban interface of the eastern United States"
 date: "2025-08-01"
+date-precision: month
 description: "Large wildfires are increasing in the eastern U.S., which contains the greatest amount of wildland-urban interface (WUI) compared to the rest of the country. Wildfires in and near the WUI pose the greatest risk to human life and property."
 categories: ["Presentation"]
 pub-authors: "**Weidig, N. C.**, Wonkka, C. L., Ivey, M. A., Johnson, D. J. & Donovan, V. M."

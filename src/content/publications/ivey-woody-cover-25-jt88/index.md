@@ -1,6 +1,7 @@
 ---
 title: "Woody cover fuels large wildfire risk in the eastern U.S"
 date: "2025-08-01"
+date-precision: month
 description: "This study characterizes changes in woody vegetation cover across the eastern United States from 1990 to 2020 and evaluates its association with the occurrence of large wildfires (i.e., >200 ha (~494 acres))."
 categories: ["Media Coverage"]
 pub-authors: "Ivey, M. A., Wonkka, C. L., **Weidig, N. C.** & Donovan, V. M."

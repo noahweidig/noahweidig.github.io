@@ -1,10 +1,17 @@
-export const fullDate = (d: Date) =>
+/** How much of a date the source gives; unset means the full date. */
+export type DatePrecision = 'month' | 'year';
+
+export const fullDate = (d: Date, precision?: DatePrecision) =>
   d.toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'short',
-    day: 'numeric',
+    month: precision === 'year' ? undefined : 'short',
+    day: precision ? undefined : 'numeric',
     timeZone: 'UTC',
   });
+
+/** `2025-04-09`, `2025-04` or `2025`. */
+export const isoDate = (d: Date, precision?: DatePrecision) =>
+  d.toISOString().slice(0, precision === 'year' ? 4 : precision === 'month' ? 7 : 10);
 
 export const year = (d: Date) => d.getUTCFullYear();
 

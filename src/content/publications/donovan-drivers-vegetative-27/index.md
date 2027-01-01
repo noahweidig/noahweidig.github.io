@@ -1,6 +1,7 @@
 ---
 title: "Drivers and vegetative outcomes of small-scale fire refugia in longleaf pine (pinus palustris) savanna"
 date: "2027-01-01"
+date-precision: year
 description: "Fire refugia are increasingly recognized for their ecological importance in areas experiencing abnormally severe wildfires; however, little is known about fire refugia formation and function in low-intensity fire-frequent ecosystems…"
 categories: ["Journal Article"]
 pub-authors: "Donovan, V. M., Wonkka, C. L., Ivey, M. A., **Weidig, N. C.**, Carl, N., McKeithen, J. & Miller, D. L."

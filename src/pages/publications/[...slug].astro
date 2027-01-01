@@ -8,6 +8,7 @@ import {
   byDate,
   firstSentence,
   fullDate,
+  isoDate,
   siblingLink,
   splitAuthors,
   truncateTitle,
@@ -32,6 +33,7 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+const precision = d['date-precision'];
 
 const authors = d['pub-authors'] ? splitAuthors(d['pub-authors']) : [];
 const pdfUrl = d['pub-pdf'] ? new URL(d['pub-pdf'], Astro.site).href : undefined;
@@ -74,6 +76,7 @@ const metaDescription = truncateTitle(
 const apa = formatApa({
   authors: d['pub-authors'],
   date: d.date,
+  precision,
   title: d.title,
   kind,
   venue: d['pub-venue'],
@@ -118,7 +121,7 @@ const pubLd = {
   '@type': schemaTypes[kind] ?? 'CreativeWork',
   headline: d.title,
   description: d.description,
-  datePublished: d.date.toISOString(),
+  datePublished: precision ? isoDate(d.date, precision) : d.date.toISOString(),
   url: new URL(Astro.url.pathname, Astro.site).href,
   identifier: d['pub-doi']
     ? {
@@ -144,7 +147,7 @@ const pubLd = {
   metaTitle={metaTitle}
   description={metaDescription}
   kicker="Publication"
-  meta={fullDate(d.date)}
+  meta={fullDate(d.date, precision)}
   section="Publications"
   prev={prev}
   next={next}
@@ -153,7 +156,7 @@ const pubLd = {
   chips={d.categories}
   links={d.links}
   apa={apa}
-  publishedTime={d.date}
+  publishedTime={precision ? undefined : d.date}
   noindex={Boolean(d['pub-appearance-of'])}
 >
   {shot && (
@@ -185,7 +188,7 @@ const pubLd = {
     {authors.map((name) => (
       <meta name="citation_author" content={name} />
     ))}
-    <meta name="citation_publication_date" content={d.date.toISOString().slice(0, 10)} />
+    <meta name="citation_publication_date" content={isoDate(d.date, precision)} />
     {venueTag && d['pub-venue'] && <meta name={venueTag} content={d['pub-venue']} />}
     {d['pub-doi'] && <meta name="citation_doi" content={d['pub-doi']} />}
     {pdfUrl && <meta name="citation_pdf_url" content={pdfUrl} />}

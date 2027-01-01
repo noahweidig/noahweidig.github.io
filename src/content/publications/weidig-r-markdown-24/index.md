@@ -1,6 +1,7 @@
 ---
 title: "R markdown: a reproducible workflow"
 date: "2024-06-01"
+date-precision: month
 description: "This talk covers the fundamentals of using R Markdown to create reproducible workflows that seamlessly integrate code, results, and narrative."
 categories: ["Presentation"]
 pub-authors: "**Weidig, N. C.**"

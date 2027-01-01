@@ -1,8 +1,9 @@
-import { splitAuthors } from './format.ts';
+import { splitAuthors, type DatePrecision } from './format.ts';
 
 interface ApaInput {
   authors?: string;
   date: Date;
+  precision?: DatePrecision;
   title: string;
   kind?: string;
   venue?: string;
@@ -24,12 +25,14 @@ export function formatApa(p: ApaInput): string {
   const last = names.pop();
   const authors = names.length ? `${names.join(', ')}, & ${last}` : (last ?? '');
 
-  // Journals and other volumed periodicals take the year alone; the rest, the full date.
+  // Journals and other volumed periodicals take the year alone; the rest, as much of the date as is known.
   const year = p.date.getUTCFullYear();
   const month = p.date.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
   const periodical = p.kind === 'Journal Article' || Boolean(p.details);
   const when =
-    periodical || p.kind === 'Thesis' ? year : `${year}, ${month} ${p.date.getUTCDate()}`;
+    periodical || p.kind === 'Thesis' || p.precision === 'year'
+      ? year
+      : `${year}, ${month}${p.precision ? '' : ` ${p.date.getUTCDate()}`}`;
 
   const label = p.kind === 'Thesis' ? `Master's thesis, ${p.venue}` : LABELS[p.kind ?? ''];
   const title = sentence(label ? `${p.title} [${label}]` : p.title);

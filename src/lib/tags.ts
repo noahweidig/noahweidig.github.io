@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { slugify } from './format';
+import { slugify, type DatePrecision } from './format';
 
 export interface TagItem {
   section: 'Projects' | 'Publications';
@@ -7,6 +7,7 @@ export interface TagItem {
   title: string;
   description?: string;
   date: Date;
+  precision?: DatePrecision;
 }
 
 export interface TagGroup {
@@ -59,6 +60,7 @@ export async function tagGroups(): Promise<TagGroup[]> {
         title: p.data.title,
         description: p.data['pub-venue'],
         date: p.data.date,
+        precision: p.data['date-precision'],
       });
     }
   }

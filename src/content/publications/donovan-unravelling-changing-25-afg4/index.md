@@ -1,6 +1,7 @@
 ---
 title: "Unravelling changing wildfire regime dynamics in the eastern United States"
 date: "2025-04-01"
+date-precision: month
 description: "Dr. Donovan discussed her research on changing wildfire dynamics in the eastern U.S., highlighting trends of increasing wildfire size, frequency, and shifts in seasonality."
 categories: ["Presentation"]
 pub-authors: "Donovan, V. M., Crandall, R. M., Fill, J. M., Ivey, M. A., Ivory II, A. A., **Weidig, N. C.** & Wonkka, C. L."
