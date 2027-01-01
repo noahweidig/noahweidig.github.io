@@ -1,6 +1,7 @@
 ---
 title: "Inflammation mediated reprogramming of platelets following transcatheter aortic valve replacement"
 date: "2022-10-01"
+date-precision: month
 description: "Aortic valve replacement (AVR) remains the only definitive and efficacious treatment for patients with severe aortic stenosis (AS), a common valvular abnormality associated with high mortality, frequent hospitalizations, and over $1…"
 categories: ["Presentation"]
 pub-authors: "**Weidig, N. C.**, Niang, D., Williams, M., Porema, K., Palumbo, J., Weyrich, A., Smyth, S. & Lynch, D. R."

@@ -1,6 +1,7 @@
 ---
 title: "Changing large wildfire patterns in the eastern United States wildland-urban interface"
 date: "2024-11-01"
+date-precision: month
 description: "The recent increase in large wildfires in the eastern United States makes it crucial to examine the subsequent risk to human life and property."
 categories: ["Presentation"]
 pub-authors: "**Weidig, N. C.**, Wonkka, C. L., Ivey, M. A. & Donovan, V. M."

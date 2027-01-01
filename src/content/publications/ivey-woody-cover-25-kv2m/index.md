@@ -1,6 +1,7 @@
 ---
 title: "Woody cover increases linked to forest infilling and land conversion in the eastern United States"
 date: "2025-04-01"
+date-precision: month
 description: "Woody cover increases in historically open ecosystems are occurring across the globe, leading to ecosystem degradation and increased wildfire risk."
 categories: ["Presentation"]
 pub-authors: "Ivey, M. A., **Weidig, N. C.**, Ivory II, A. A. & Donovan, V. M."

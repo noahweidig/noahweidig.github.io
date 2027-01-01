@@ -209,6 +209,8 @@ const pad2 = (n) => String(n).padStart(2, '0');
 const daysInMonth = (y, m) => new Date(y, m, 0).getDate();
 const clampDay = (y, m, d) => Math.min(Math.max(d, 1), daysInMonth(y, m));
 
+// `precision` is how much of the date Zotero holds; the missing parts are filled
+// with 1 so records still sort.
 function parseZoteroDate(raw) {
   if (!raw) return null;
   const s = String(raw).trim();
@@ -218,21 +220,22 @@ function parseZoteroDate(raw) {
     const y = +m[1],
       mo = +m[2],
       d = m[3] ? +m[3] : 1;
-    if (mo >= 1 && mo <= 12) return { y, m: mo, d: clampDay(y, mo, d) };
+    if (mo >= 1 && mo <= 12)
+      return { y, m: mo, d: clampDay(y, mo, d), precision: m[3] ? 'day' : 'month' };
   }
   m = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
   if (m) {
     const mo = +m[1],
       d = +m[2],
       y = +m[3];
-    if (mo >= 1 && mo <= 12) return { y, m: mo, d: clampDay(y, mo, d) };
+    if (mo >= 1 && mo <= 12) return { y, m: mo, d: clampDay(y, mo, d), precision: 'day' };
   }
   m = s.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/);
   if (m) {
     const y = +m[1],
       mo = +m[2],
       d = +m[3];
-    if (mo >= 1 && mo <= 12) return { y, m: mo, d: clampDay(y, mo, d) };
+    if (mo >= 1 && mo <= 12) return { y, m: mo, d: clampDay(y, mo, d), precision: 'day' };
   }
   const yearM = s.match(/\b(19|20)\d{2}\b/);
   const monthM = s.match(
@@ -247,7 +250,9 @@ function parseZoteroDate(raw) {
       const c = +dayM[1];
       if (c >= 1 && c <= 31 && String(c) !== String(y)) d = c;
     }
-    return { y, m: mo || 1, d: clampDay(y, mo || 1, d || 1) };
+    let precision = 'year';
+    if (mo) precision = d ? 'day' : 'month';
+    return { y, m: mo || 1, d: clampDay(y, mo || 1, d || 1), precision };
   }
   return null;
 }
@@ -394,9 +399,9 @@ const MONTH_NAMES = [
   'Dec',
 ];
 
-function whenLabel(date, year) {
+function whenLabel({ date, year, precision }) {
   const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(date || '');
-  if (m) return `${MONTH_NAMES[+m[2] - 1]} ${m[1]}`;
+  if (m && precision !== 'year') return `${MONTH_NAMES[+m[2] - 1]} ${m[1]}`;
   return year ? String(year) : '';
 }
 
@@ -425,7 +430,7 @@ function groupAppearances(records) {
     const canonical = members[members.length - 1];
     canonical.appearances = members.map((m) => ({
       venue: m.venue,
-      when: whenLabel(m.date, m.year),
+      when: whenLabel(m),
       kind: m.category,
       url: m.link,
     }));
@@ -542,6 +547,7 @@ function buildRecord(it) {
     slug: it.__slug,
     title: stripHtml(it.data.title || 'Untitled'),
     date,
+    precision: parsed?.precision ?? 'year',
     year,
     doi,
     link: it.data.url || (doi ? `https://doi.org/${doi}` : ''),
@@ -648,6 +654,7 @@ async function main() {
 
     const fm = ['---', `title: ${yq(title)}`];
     if (date) fm.push(`date: ${yq(date)}`);
+    if (date && rec.precision !== 'day') fm.push(`date-precision: ${rec.precision}`);
     if (summary) fm.push(`description: ${yq(summary)}`);
     fm.push(`categories: [${rec.categories.map(yq).join(', ')}]`);
     if (rec.authorsHtml) fm.push(`pub-authors: ${yq(rec.authorsHtml)}`);

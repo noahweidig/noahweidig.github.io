@@ -36,6 +36,8 @@ const publications = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    /** Set when Zotero has no day (or month); `date` is then filled in with 1s. */
+    'date-precision': z.enum(['month', 'year']).optional(),
     description: z.string().optional(),
     categories: z.array(z.string()).default([]),
     citation: z.string().optional(),

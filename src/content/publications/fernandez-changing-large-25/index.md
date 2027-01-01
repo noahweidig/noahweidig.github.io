@@ -1,6 +1,7 @@
 ---
 title: "Changing large wildfire dynamics in the wildland–urban interface of the eastern United States: research brief"
 date: "2025-11-01"
+date-precision: month
 description: "As development continues to expand into fire-prone landscapes, the eastern United States is experiencing notable shifts in wildfire patterns."
 categories: ["Media Coverage"]
 pub-authors: "Fernandez, C. & **Weidig, N. C.**"

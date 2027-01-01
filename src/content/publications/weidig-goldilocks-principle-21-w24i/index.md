@@ -1,6 +1,7 @@
 ---
 title: "The goldilocks principle: finding the balance between water volume and nutrients for ovipositing culex mosquitoes (diptera: culicidae)"
 date: "2021-10-01"
+date-precision: month
 description: "Females of container-breeding mosquito species use visual and chemical cues to determine suitable habitats to oviposit their eggs."
 categories: ["Presentation"]
 pub-authors: "**Weidig, N. C.**, Miller, A. L. & Parker, A. T."

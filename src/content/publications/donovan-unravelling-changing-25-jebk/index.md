@@ -1,6 +1,7 @@
 ---
 title: "Unravelling changing wildfire regime dynamics in the eastern United States"
 date: "2025-04-01"
+date-precision: month
 description: "Wildfire risk is changing across the globe. We provide a summary of ongoing investigations into changes in large (>200 ha) wildfire activity across multiple scales in the eastern U.S. and the interacting factors affecting wildfire risk."
 categories: ["Presentation"]
 pub-authors: "Donovan, V. M., **Weidig, N. C.**, Ivey, M. A., Crandall, R. M., Fill, J. M. & Wonkka, C. L."

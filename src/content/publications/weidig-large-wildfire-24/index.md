@@ -1,6 +1,7 @@
 ---
 title: "Large wildfire patterns in the wildland-urban interface of the eastern U.S"
 date: "2024-04-01"
+date-precision: month
 description: "Wildfires are increasing in the eastern United States. The wildland-urban interface (WUI), which occurs at the intersection between human development and wildland vegetative fuels, remains the focus for predicting and mitigating wildfire…"
 categories: ["Presentation"]
 pub-authors: "**Weidig, N. C.**, Wonkka, C. L., Ivey, M. A. & Donovan, V. M."
