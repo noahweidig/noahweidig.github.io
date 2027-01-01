@@ -16,7 +16,7 @@ Section routes keep their paths.
 
 ## Search
 
-[Pagefind](https://pagefind.app) indexes the built site as a post-build step and the dialog (⌘K, or `/`) loads it on first use. The index only covers `<main>`; the header, footer and search dialog itself are marked `data-pagefind-ignore`, and a page that should not be findable (the 404) passes `searchable={false}` to `Base`.
+[Pagefind](https://pagefind.app) indexes the built site as a post-build step and the dialog (⌘K, or `/`) loads it on first use; only the small title index (`search-index.json`) loads on idle. The index only covers `<main>`; the header, footer and search dialog itself are marked `data-pagefind-ignore`, and a page that should not be findable (the 404) passes `searchable={false}` to `Base`.
 
 ## Publications
 

@@ -388,7 +388,7 @@ export function initSearch() {
 
   /* ---- filter rail ---- */
   /* Desktop chips: "All" plus each section, then the most common tags. */
-  const renderChips = (counts: FilterCounts) => {
+  const renderChips = (counts: FilterCounts, showCounts: boolean) => {
     const sections = Object.entries(counts.section ?? {}).filter(
       ([v, n]) => n > 0 || selected.section?.has(v),
     );
@@ -396,10 +396,10 @@ export function initSearch() {
       .filter(([v, n]) => n > 0 || selected.tag?.has(v))
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .slice(0, 6);
-    const chip = (key: string, value: string, label: string, n: number | null, on: boolean) =>
+    const chip = (key: string, value: string, label: string, n: number, on: boolean) =>
       `<button type="button" data-chip-key="${escapeHtml(key)}" data-chip-value="${escapeHtml(value)}" aria-pressed="${on}"
         class="flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong px-3 py-1 text-small whitespace-nowrap text-dim transition-colors hover:bg-raised aria-pressed:border-[var(--c-pill-on)] aria-pressed:bg-[var(--c-pill-on)] aria-pressed:text-[var(--c-pill-on-ink)]">${escapeHtml(label)}${
-          n === null ? '' : `<span class="font-mono text-micro opacity-70">${n}</span>`
+          showCounts ? `<span class="font-mono text-micro">${n}</span>` : ''
         }</button>`;
     const total = sections.reduce((n, [, c]) => n + c, 0);
     chipsEl.innerHTML =
@@ -412,8 +412,10 @@ export function initSearch() {
     chipsEl.style.display = sections.length || tags.length ? '' : 'none';
   };
 
-  const renderFilters = (counts: FilterCounts) => {
-    renderChips(counts);
+  /* The counts cover the whole site, so they are hidden while there is a text
+     query: they would not match what a click returns. */
+  const renderFilters = (counts: FilterCounts, showCounts: boolean) => {
+    renderChips(counts, showCounts);
     const keys = FILTER_ORDER.filter((k) => counts[k] && Object.keys(counts[k]!).length);
     if (!keys.length) {
       groups.innerHTML = '<p class="text-small text-faint">No filters available.</p>';
@@ -447,7 +449,7 @@ export function initSearch() {
                     on ? 'border-accent bg-accent text-accent-contrast' : 'border-line-strong'
                   }">${on ? iconSvg('check', 10, 3.5) : ''}</span>
                   <span class="min-w-0 flex-1 truncate">${escapeHtml(value)}</span>
-                  <span class="shrink-0 font-mono text-micro text-faint">${n}</span>
+                  ${showCounts ? `<span class="shrink-0 font-mono text-micro text-faint">${n}</span>` : ''}
                 </button></li>`;
               })
               .join('')}
@@ -511,9 +513,12 @@ export function initSearch() {
     const docs = await loadIndex();
     if (mine !== token) return;
 
+    // Always from the index. Pagefind's own counts cover only the facets a search
+    // has already filtered on, and leave out every section but the chosen one.
+    renderFilters(indexCounts(docs), !q);
+    syncBadge();
+
     if (!q) {
-      renderFilters(indexCounts(docs));
-      syncBadge();
       if (!hasFilters) {
         setHtml(
           '<p class="px-3 py-10 text-center text-sm text-faint">Type to search, or pick a filter.</p>',
@@ -549,10 +554,6 @@ export function initSearch() {
       const found = new Set(all.map((d) => pageKey(d.url)));
       const merged = all.length >= 12 ? [] : hits.filter((h) => !found.has(pageKey(h.doc.u)));
       renderResults(all, merged, q);
-      // Always from the index. Pagefind's own counts cover only the facets a search
-      // has already filtered on, and leave out every section but the chosen one.
-      renderFilters(indexCounts(docs));
-      syncBadge();
       if (status) {
         const n = total + merged.length;
         status.textContent = `${n} result${n === 1 ? '' : 's'}`;
@@ -615,6 +616,7 @@ export function initSearch() {
     syncClear();
     input.focus();
     input.select();
+    warm();
     void run();
   };
   const close = () => {
@@ -679,14 +681,14 @@ export function initSearch() {
     timer = window.setTimeout(run, 90);
   });
 
-  /* Fetch the title index and Pagefind's wasm + facet index before the first
-     keystroke: on idle, and as soon as the pointer or focus nears the button. */
+  /* The small title index loads on idle. Pagefind and its wasm wait until the
+     visitor reaches for search: pointer or focus on the button, or opening it. */
   const warm = () => {
     void loadIndex();
     void loadPagefind().then((p) => p?.init?.());
   };
-  if ('requestIdleCallback' in window) requestIdleCallback(warm);
-  else setTimeout(warm, 2000);
+  if ('requestIdleCallback' in window) requestIdleCallback(() => void loadIndex());
+  else setTimeout(() => void loadIndex(), 2000);
   document.querySelectorAll('[data-search-open]').forEach((b) => {
     on(b, 'pointerenter', warm, { once: true });
     on(b, 'focus', warm, { once: true });

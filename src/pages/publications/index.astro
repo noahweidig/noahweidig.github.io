@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { byDate } from '../../lib/format';
+import { citationStatsFor } from '../../lib/citation-stats';
 import Page from '../../layouts/Page.astro';
 import HeroPanel from '../../components/HeroPanel.astro';
 import Icon from '../../components/Icon.astro';
@@ -19,7 +20,12 @@ const categories = [...new Set(listed.flatMap((p) => p.data.categories))].sort()
 const firstAuthor = listed.filter((p) =>
   /^\*\*Weidig/.test((p.data['pub-authors'] ?? '').trim()),
 ).length;
-const citations = all.reduce((n, p) => n + (p.data['pub-citations'] ?? 0), 0);
+// The same count CitationRow shows on each paper, so the total matches the list.
+const citations = listed.reduce(
+  (n, { data: d }) =>
+    n + (citationStatsFor(d['pub-doi'])?.dimensions?.timesCited || (d['pub-citations'] ?? 0)),
+  0,
+);
 
 const stats = [
   { value: listed.length, label: 'Publications & Talks' },

@@ -17,6 +17,20 @@ function addExpandBadge(img: HTMLImageElement) {
   );
 }
 
+/** The widest published copy of an image, in the format the browser chose. */
+function largestSrc(img: HTMLImageElement) {
+  const sets = [img, ...(img.closest('picture')?.querySelectorAll('source') ?? [])].map((el) =>
+    el.srcset.split(/,\s+/).map((c) => {
+      const [url = '', w = ''] = c.trim().split(/\s+/);
+      return { url, w: Number.parseInt(w, 10) || 0 };
+    }),
+  );
+  const set = sets.find((s) =>
+    s.some((c) => c.url && new URL(c.url, location.href).href === img.currentSrc),
+  );
+  return set?.reduce((a, b) => (b.w > a.w ? b : a)).url || img.currentSrc || img.src;
+}
+
 /* A custom viewer rather than a library: it inherits the site's surfaces and
    the whole thing is one dialog-less overlay with keyboard paging. */
 export function initLightbox() {
@@ -49,7 +63,7 @@ export function initLightbox() {
     if (!box) return;
     const img = shots[index]!;
     const full = box.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
-    full.src = img.dataset.zoomSrc || img.currentSrc || img.src;
+    full.src = img.dataset.zoomSrc || largestSrc(img);
     full.classList.toggle('lightbox-logo', img.classList.contains('pkg-logo'));
     full.alt = img.alt;
     box.querySelector('[data-lightbox-caption]')!.textContent = captionFor(img);
