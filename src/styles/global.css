@@ -244,15 +244,12 @@
   /* Vertical gap between page sections (py-section) and between stacked blocks (mt-block). */
   --space-section: clamp(6rem, 4.5rem + 4vw, 8rem);
   --space-block: 3rem;
-  --shadow-1: 0 1px 2px color-mix(in oklab, var(--c-bg-deep) 40%, transparent);
   --shadow-2: 0 6px 20px -8px color-mix(in oklab, var(--c-bg-deep) 80%, transparent);
   --shadow-3: 0 14px 34px -12px color-mix(in oklab, var(--c-bg-deep) 75%, transparent);
 
   --dur-fast: 0.2s;
   --dur-base: 0.3s;
   --dur-slow: 0.4s;
-
-  --shadow-soft: 0 0 14px 0 color-mix(in oklab, var(--c-ink) 9%, transparent);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -441,9 +438,6 @@
     }
   }
   /* --- display headings --- */
-  .display-1 {
-    font-size: clamp(2.4rem, 1.3rem + 4.4vw, 4.4rem);
-  }
   .display-2 {
     font-size: clamp(2.2rem, 1.3rem + 3.4vw, 4rem);
   }
@@ -879,21 +873,6 @@
       left: 1rem;
     }
   }
-  /* Compact badge for secondary info (reading time), pinned bottom right. */
-  .card-badge-sm {
-    right: 0.75rem;
-    bottom: 0.75rem;
-    left: auto;
-    padding: 0.3rem 0.7rem;
-    font-size: var(--text-small);
-  }
-  @media (min-width: 40rem) {
-    .card-badge-sm {
-      right: 0.75rem;
-      bottom: 0.75rem;
-      left: auto;
-    }
-  }
   /* Link / action chips (DOI, PDF, Altmetric...): outlined in blue.
      Informational chips stay on plain .chip. */
   .chip-accent {
@@ -920,21 +899,9 @@
     background: transparent;
     color: var(--tint);
   }
-  /* Status chips (pass/fail): outlined in the status color. Blue is the site
-     accent and carries no meaning, so .chip-blue stays neutral. */
-  :is(.chip-red, .chip-green) {
-    border-color: color-mix(in oklab, var(--tint) 50%, transparent);
-    color: var(--tint);
-  }
   .chip-blue,
   .tile-blue {
     --tint: var(--c-accent-ink);
-  }
-  .chip-red {
-    --tint: var(--c-red);
-  }
-  .chip-green {
-    --tint: var(--c-moss);
   }
 
   /* Section color for kickers, "see all" buttons and hero panels: sets --tint. */

@@ -152,8 +152,7 @@ type Pagefind = {
   search: (
     q: string | null,
     opts?: { filters?: Record<string, { any: string[] }> },
-  ) => Promise<{ results: PagefindResult[]; filters: FilterCounts }>;
-  filters: () => Promise<FilterCounts>;
+  ) => Promise<{ results: PagefindResult[] }>;
   init?: () => Promise<void>;
 };
 
@@ -422,6 +421,11 @@ export function initSearch() {
       groups.innerHTML = '<p class="text-small text-faint">No filters available.</p>';
       return;
     }
+    /* The buttons are rebuilt below. Without this, the one just pressed is gone
+       and keyboard focus drops to the top of the page. */
+    const focused = groups.contains(document.activeElement)
+      ? { ...(document.activeElement as HTMLElement).dataset }
+      : null;
     groups.innerHTML = keys
       .map((key) => {
         const values = Object.entries(counts[key]!)
@@ -453,6 +457,13 @@ export function initSearch() {
         </div>`;
       })
       .join('');
+    if (!focused) return;
+    const buttons = [...groups.querySelectorAll<HTMLButtonElement>('[data-filter-key]')];
+    const same = buttons.find(
+      (b) =>
+        b.dataset.filterKey === focused.filterKey && b.dataset.filterValue === focused.filterValue,
+    );
+    (same ?? buttons[0] ?? input).focus({ preventScroll: true });
   };
 
   const syncBadge = () => {
@@ -480,7 +491,7 @@ export function initSearch() {
   };
   const fuzzyNow = (q: string) => (fuzzyIndex && q ? fuzzySearch(q, matchDocs(fuzzyIndex), 8) : []);
 
-  const cache = new Map<string, { all: PagefindData[]; counts: FilterCounts; total: number }>();
+  const cache = new Map<string, { all: PagefindData[]; total: number }>();
 
   /* Keystroke path: no network, no debounce. Paints title-index hits at once
      when the index is already in memory; `run` follows with full text. */
@@ -534,14 +545,15 @@ export function initSearch() {
     }
 
     const key = `${q}\u0000${JSON.stringify(filters)}`;
-    const done = (all: PagefindData[], counts: FilterCounts, total: number) => {
+    const done = (all: PagefindData[], total: number) => {
       // Title hits Pagefind also returned are dropped here, so the count below
       // matches the rows on screen.
       const found = new Set(all.map((d) => pageKey(d.url)));
       const merged = all.length >= 12 ? [] : hits.filter((h) => !found.has(pageKey(h.doc.u)));
       renderResults(all, merged, q);
-      // Pagefind returns no facet counts for a text query; keep the chips from the index.
-      renderFilters(Object.keys(counts).length ? counts : indexCounts(docs));
+      // Always from the index. Pagefind's own counts cover only the facets a search
+      // has already filtered on, and leave out every section but the chosen one.
+      renderFilters(indexCounts(docs));
       syncBadge();
       if (status) {
         const n = total + merged.length;
@@ -550,26 +562,26 @@ export function initSearch() {
     };
 
     const hit = cache.get(key);
-    if (hit) return done(hit.all, hit.counts, hit.total);
+    if (hit) return done(hit.all, hit.total);
 
     // Pagefind requires every value in a plain list; `any` matches the title index.
-    const { results, filters: counts } = await pf.search(q, {
+    const { results } = await pf.search(q, {
       filters: Object.fromEntries(Object.entries(filters).map(([k, any]) => [k, { any }])),
     });
     if (mine !== token) return;
     // First paint needs only a few fragments; the rest load behind it.
     const head = await Promise.all(results.slice(0, 8).map((r) => r.data()));
     if (mine !== token) return;
-    done(head, counts, results.length);
+    done(head, results.length);
     if (results.length <= 8) {
-      cache.set(key, { all: head, counts, total: results.length });
+      cache.set(key, { all: head, total: results.length });
       return;
     }
     const rest = await Promise.all(results.slice(8, 20).map((r) => r.data()));
     const all = [...head, ...rest];
-    cache.set(key, { all, counts, total: results.length });
+    cache.set(key, { all, total: results.length });
     if (cache.size > 50) cache.delete(cache.keys().next().value!);
-    if (mine === token) done(all, counts, results.length);
+    if (mine === token) done(all, results.length);
   };
 
   const syncClear = () => {

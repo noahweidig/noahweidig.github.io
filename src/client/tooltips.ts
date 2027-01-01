@@ -8,8 +8,9 @@ let tipEl: HTMLElement | null = null;
 let tipTimer: number | undefined;
 let tipTarget: HTMLElement | null = null;
 
-/* A modal dialog sits in the top layer, above any z-index, so a tooltip for
-   something inside one has to be rendered inside that dialog to be seen. */
+/* A modal dialog sits in the top layer, above any z-index, and the image viewer
+   covers the page, so a tooltip for something inside one has to be rendered
+   inside it to be seen. */
 const tipRoot = (target: HTMLElement) => {
   if (!tipEl?.isConnected) {
     tipEl = document.createElement('div');
@@ -17,7 +18,7 @@ const tipRoot = (target: HTMLElement) => {
     tipEl.className = 'nw-tip';
     tipEl.setAttribute('role', 'tooltip');
   }
-  const host = target.closest('dialog[open]') ?? document.body;
+  const host = target.closest('dialog[open], .lightbox') ?? document.body;
   if (tipEl.parentElement !== host) host.appendChild(tipEl);
   return tipEl;
 };
@@ -62,6 +63,10 @@ export function initTooltips() {
   const enter = (ev: Event) => {
     const target = (ev.target as HTMLElement | null)?.closest<HTMLElement>('[data-tip]');
     if (!target) return;
+    // The image viewer focuses its close button on opening; only a keyboard
+    // reader needs the tooltip for that.
+    if (ev.type === 'focusin' && target.closest('.lightbox') && !target.matches(':focus-visible'))
+      return;
     window.clearTimeout(tipTimer);
     tipTimer = window.setTimeout(() => showTip(target), 140);
   };

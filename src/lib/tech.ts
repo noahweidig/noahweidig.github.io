@@ -12,7 +12,3 @@ export interface Tool {
 }
 
 export const techCategories: { name: string; tools: Tool[] }[] = data;
-
-export const allTools = techCategories.flatMap((c) =>
-  c.tools.map((t) => ({ ...t, category: c.name })),
-);

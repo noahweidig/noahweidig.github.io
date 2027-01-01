@@ -18,40 +18,6 @@ export const SECTION_TINT: Record<string, Tint> = {
   FAQ: 'blue',
 };
 
-/* Kicker and label words that stand for a section above. */
-const SECTION_ALIAS: Record<string, string> = {
-  Project: 'Projects',
-  'Featured project': 'Projects',
-  'Selected work': 'Projects',
-  Publication: 'Publications',
-  'Research output': 'Publications',
-  'Research areas': 'Publications',
-  Background: 'Experience',
-  Award: 'Awards',
-  Recognition: 'Awards',
-  Writing: 'Newsletter',
-  Tools: 'Tech stack',
-  Tech: 'Tech stack',
-};
-
-/* Icon drawn beside a section's eyebrow, matching the nav's icons. */
-const SECTION_ICON: Record<string, string> = {
-  Projects: 'terminal',
-  Publications: 'book',
-  Experience: 'briefcase',
-  About: 'users',
-  Education: 'graduationCap',
-  Awards: 'trophy',
-  CV: 'file',
-  Newsletter: 'pencil',
-  'Tech stack': 'cpu',
-  FAQ: 'help',
-};
-
-/** Icon for an eyebrow label, or undefined when it names no known section. */
-export const iconFor = (label: string): string | undefined =>
-  SECTION_ICON[SECTION_ALIAS[label] ?? label];
-
 /** Accent tint for a label; always blue. */
 export const tintFor = (_label: string): Tint => 'blue';
 
