@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { stripPluginNotes } from '../lib/bibtex.mjs';
 
 const userID = process.env.ZOTERO_USER_ID || 11988712;
 const pubsDir = path.resolve('src/content/publications');
@@ -736,7 +737,8 @@ async function main() {
 
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.md'), fm.join('\n') + '\n' + body.join('\n'));
-    if (it.bibtex) fs.writeFileSync(path.join(assetDir, 'cite.bib'), it.bibtex.trim() + '\n');
+    if (it.bibtex)
+      fs.writeFileSync(path.join(assetDir, 'cite.bib'), stripPluginNotes(it.bibtex.trim()) + '\n');
     written++;
   }
 

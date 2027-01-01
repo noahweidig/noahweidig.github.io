@@ -3,6 +3,8 @@
    already be styled to clip (`truncate`), which stays as the fallback when a
    single word is still too wide. */
 function fit(el: HTMLElement) {
+  // Visually hidden text is 1px wide. Cutting it would only shorten what a screen reader says.
+  if (el.clientWidth <= 1) return;
   const full = el.dataset.fullText ?? (el.dataset.fullText = (el.textContent ?? '').trim());
   el.textContent = full;
   if (el.scrollWidth <= el.clientWidth) return;

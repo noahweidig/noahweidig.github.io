@@ -37,6 +37,7 @@ export function initContactForm() {
       say('That was quick. Give it a moment and try again.', false);
       return;
     }
+    let sent = false;
     submit?.setAttribute('disabled', '');
     form.dataset.sending = 'true';
     try {
@@ -46,6 +47,7 @@ export function initContactForm() {
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
+        sent = true;
         form.reset();
         if (started) started.value = String(Date.now());
         say('', true);
@@ -59,6 +61,8 @@ export function initContactForm() {
     } finally {
       submit?.removeAttribute('disabled');
       delete form.dataset.sending;
+      // Disabling the button took keyboard focus off it; put it back for a retry.
+      if (!sent && document.activeElement === document.body) submit?.focus();
     }
   });
 }

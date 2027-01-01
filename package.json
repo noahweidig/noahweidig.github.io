@@ -17,7 +17,7 @@
     "shots": "node scripts/generate/project-shots.mjs",
     "preview": "astro preview",
     "start": "astro dev",
-    "test": "node --test \"src/lib/*.test.ts\""
+    "test": "node --test \"src/lib/*.test.ts\" \"scripts/lib/*.test.mjs\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
