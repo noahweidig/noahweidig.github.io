@@ -213,8 +213,6 @@ export function initSearch() {
   const body = dialog.querySelector<HTMLElement>('[data-search-body]');
   if (!chipsEl || !body) return;
   if (!input || !out || !rail || !groups || !toggle || !badge || !clearBtn) return;
-  /* The full prompt doesn't fit the phone-width field. */
-  if (matchMedia('(max-width: 39.99rem)').matches) input.placeholder = 'Search the site…';
 
   const phone = () => matchMedia('(max-width: 39.99rem)').matches;
   const selected: Record<string, Set<string>> = {};
