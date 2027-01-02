@@ -218,6 +218,8 @@ export function initSearch() {
   const selected: Record<string, Set<string>> = {};
   let active = -1;
   let token = 0;
+  /* The query the rows on screen answer; null once a filter change outdates them. */
+  let shown: string | null = null;
 
   const chosen = () => {
     const out: Record<string, string[]> = {};
@@ -290,6 +292,17 @@ export function initSearch() {
   };
 
   const renderResults = (items: PagefindData[], hits: Hit[], q: string) => {
+    /* One query paints up to three times as results arrive. A row the reader has
+       moved to stays selected through the later paints. */
+    const kept = q === shown && active > 0 ? options()[active]?.getAttribute('href') : null;
+    const select = () =>
+      setActive(
+        Math.max(
+          0,
+          options().findIndex((o) => o.getAttribute('href') === kept),
+        ),
+      );
+    shown = q;
     const seen = new Set(items.map((d) => pageKey(d.url)));
 
     /* One ranked list rather than two. Pagefind ranks on body text, which puts
@@ -334,7 +347,8 @@ export function initSearch() {
     }
 
     rows.sort((a, b) => b.score - a.score);
-    const top = rows.slice(0, 20);
+    // Filters alone are a list to browse, so it is complete; a query keeps its best 20.
+    const top = q ? rows.slice(0, 20) : rows;
     if (phone()) {
       setHtml(
         top
@@ -353,7 +367,7 @@ export function initSearch() {
           })
           .join(''),
       );
-      setActive(0);
+      select();
       return;
     }
 
@@ -371,7 +385,7 @@ export function initSearch() {
               : '';
           last = r.section;
           const tone = SECTION_TONE[r.section] ?? 'var(--c-dim)';
-          return `${head}<a id="search-opt-${i}" role="option" aria-selected="false" href="${r.href}" style="--i:${i}"
+          return `${head}<a id="search-opt-${i}" role="option" aria-selected="false" href="${r.href}" style="--i:${Math.min(i, 20)}"
           class="search-row relative flex h-14 items-center gap-3 rounded-[var(--radius-md)] px-3">
           <span class="grid size-8 shrink-0 place-items-center rounded-lg " style="color:${tone};background:color-mix(in oklab, ${tone} 16%, transparent)">${iconSvg(SECTION_ICON[r.section] ?? 'file', 17, 1.8)}</span>
           <span class="min-w-0 flex-1">
@@ -383,7 +397,7 @@ export function initSearch() {
         })
         .join(''),
     );
-    setActive(0);
+    select();
   };
 
   /* ---- filter rail ---- */
@@ -524,6 +538,7 @@ export function initSearch() {
           '<p class="px-3 py-10 text-center text-sm text-faint">Type to search, or pick a filter.</p>',
         );
         setActive(-1);
+        shown = q;
         if (status) status.textContent = '';
         return;
       }
@@ -531,7 +546,7 @@ export function initSearch() {
       const all = matchDocs(docs);
       renderResults(
         [],
-        all.slice(0, 20).map((doc) => ({ doc, score: 1, spans: [] })),
+        all.map((doc) => ({ doc, score: 1, spans: [] })),
         '',
       );
       if (status) status.textContent = `${all.length} result${all.length === 1 ? '' : 's'}`;
@@ -650,6 +665,16 @@ export function initSearch() {
   });
 
   /* ---- keyboard ---- */
+  /* Enter can arrive before the results for what was just typed. Wait for them
+     rather than open a row left over from the previous query. */
+  const openActive = async () => {
+    if (shown !== input.value.trim()) {
+      window.clearTimeout(timer);
+      await run();
+      if (!dialog.open || shown !== input.value.trim()) return;
+    }
+    options()[active]?.click();
+  };
   on(input, 'keydown', (ev) => {
     const e = ev as KeyboardEvent;
     if (e.key === 'ArrowDown') {
@@ -665,11 +690,8 @@ export function initSearch() {
       e.preventDefault();
       setActive(options().length - 1);
     } else if (e.key === 'Enter') {
-      const el = options()[active];
-      if (el) {
-        e.preventDefault();
-        el.click();
-      }
+      e.preventDefault();
+      void openActive();
     }
   });
 
@@ -725,6 +747,7 @@ export function initSearch() {
         set.add(value);
       }
     }
+    shown = null;
     input.focus();
     void run();
   });
@@ -747,6 +770,7 @@ export function initSearch() {
       if (key === 'section') set.clear();
       set.add(value);
     }
+    shown = null;
     void run();
   });
 }
